@@ -1,6 +1,7 @@
 from django.db import models
+from . import base
 
-class Banner(models.Model):
+class Banner(models.Model, base.BaseModel):
     name = models.CharField(max_length=50, verbose_name='图片名称')
     link = models.CharField(max_length=255, verbose_name='跳转地址')
     url = models.CharField(max_length=255, verbose_name='图片地址')
