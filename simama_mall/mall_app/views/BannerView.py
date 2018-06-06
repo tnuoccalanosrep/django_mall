@@ -1,17 +1,16 @@
-from django.shortcuts import render
 from django.http import JsonResponse
-from django.http import HttpResponse
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
 from mall_app.models.banner import Banner
-from django.core import serializers
+import time
 
 @require_POST
 @csrf_exempt
 def list(request):
-    banners = Banner.objects.all()
-    # result = {'total': len(banners), 
-    # 'page_size': 0, 
-    # 'page_num': 0,
-    # 'data': serializers.serialize('json', banners)}
-    return HttpResponse(serializers.serialize('json', banners), content_type="application/json")
+    banners = [b.toDict() for b in Banner.objects.all()]
+    result = {
+        'code':'200',
+        'data': banners,
+        'msg': '操作成功'
+        }
+    return JsonResponse(result)
