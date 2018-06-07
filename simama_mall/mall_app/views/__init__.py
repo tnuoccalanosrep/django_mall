@@ -1,1 +1,1 @@
-from . import BannerView
+from . import banner
