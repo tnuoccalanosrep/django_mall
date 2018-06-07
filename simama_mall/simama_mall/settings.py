@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'ckeditor',
     'mall_app',
 ]
 
@@ -82,6 +83,7 @@ DATABASES = {
         'PASSWORD': 'simamastq@123456',
         'HOST': '127.0.0.1',
         'PORT': '3306',
+        'CONN_MAX_AGE':200
     }
 }
 
