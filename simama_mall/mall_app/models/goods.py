@@ -16,7 +16,7 @@ class Goods(models.Model, base.BaseModel):
     origin_price = models.FloatField(verbose_name='商品原价', default=0)
     price = models.FloatField(verbose_name='商品现价')
     enable = models.BooleanField(verbose_name='启用/禁用')
-    is_recommend = models.BooleanField(verbose_name='是否推荐')
+    is_recommend = models.BooleanField(verbose_name='是否推荐',default=False)
     class Meta:
         app_label = 'mall_app'
         db_table = 'goods'
