@@ -2,8 +2,7 @@ import time
 from django.core.files.storage import Storage
 from qiniu import Auth
 from qiniu import BucketManager
-from qiniu import etag, put_data
-from simama_mall.settings import MEDIA_ROOT
+from qiniu import put_data
 
 class QiniuStorage(Storage):
 
