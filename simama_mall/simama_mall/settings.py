@@ -81,8 +81,8 @@ DATABASES = {
         'NAME': 'mall',
         'USER': 'mall_user',
         'PASSWORD': 'simamastq@123456',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+        'HOST': '58.87.83.246',
+        'PORT': '63267',
         'CONN_MAX_AGE':200
     }
 }
@@ -127,7 +127,5 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
-IMAGE_PREFIX = 'http://p9y2s4mm8.bkt.clouddn.com/'
 
 MEDIA_URL = ''
