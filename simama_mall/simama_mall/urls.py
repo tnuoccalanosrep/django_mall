@@ -18,5 +18,6 @@ from django.urls import path, include, re_path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    re_path('^', include('mall_app.urls'))
+    re_path('^', include('mall_app.urls')),
+    path('ckeditor/', include('ckeditor_uploader.urls'))
 ]
