@@ -32,8 +32,6 @@ class GoodsAdmin(admin.ModelAdmin):
     show_thumbs.short_description = '对应缩略图'
 
     def save_model(self, request, obj, form, change):
-        print('form 里的字段包括 : ', form.__dir__())
-        print('obj 里的字段包括 : ', obj.__dir__())
         uploader = ImageHelper()
         imgs = request.FILES.getlist('imgs')
         imgs_url = ''
@@ -44,7 +42,6 @@ class GoodsAdmin(admin.ModelAdmin):
             if i < len(imgs):
                 imgs_url += ','
             i += 1
-        print('图片地址为 : ', imgs_url)
         if imgs_url != '':
             obj.imgs = imgs_url
         return super(GoodsAdmin, self).save_model(request, obj, form, change)
