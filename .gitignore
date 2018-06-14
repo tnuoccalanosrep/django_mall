@@ -4,3 +4,4 @@
 *.egg-info
 env/
 .vscode/
+simama_mall/static/
