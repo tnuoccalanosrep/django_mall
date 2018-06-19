@@ -23,3 +23,7 @@ class Goods(models.Model, base.BaseModel):
         db_table = 'goods'
     def __str__(self):
         return self.name
+    def toDict(self):
+        d = super().toDict()
+        d['goods_type'] = d['goods_type'].id
+        return d
