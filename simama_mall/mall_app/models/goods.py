@@ -16,6 +16,8 @@ class Goods(models.Model, base.BaseModel):
     content = RichTextField(verbose_name='商品详情', blank=True, default='')
     origin_price = models.FloatField(verbose_name='商品原价', default=0)
     price = models.FloatField(verbose_name='商品现价')
+    create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
+    update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
     enable = models.BooleanField(verbose_name='启用/禁用', default=True)
     is_recommend = models.BooleanField(verbose_name='是否推荐', default=False)
     class Meta:
@@ -27,3 +29,6 @@ class Goods(models.Model, base.BaseModel):
         d = super().toDict()
         d['goods_type'] = d['goods_type'].id
         return d
+    def getPaged(self, page_num, page_size):
+        index = (page_num - 1) * page_size
+        return Goods.objects.raw('select * from goods order by create_time desc limit {}, {}'.format(index, page_size))
