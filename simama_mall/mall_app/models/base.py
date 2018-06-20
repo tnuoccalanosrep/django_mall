@@ -1,7 +1,7 @@
 import datetime
 from django.db.models.fields.files import ImageFieldFile
 class BaseModel(object):
-    def toDict(self):
+    def to_dict(self):
         # return dict([(attr, getattr(self, attr)) for attr in [f.name for f in self._meta.fields] ])
         l = []
         for f in self._meta.fields:

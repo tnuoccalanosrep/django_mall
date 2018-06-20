@@ -22,7 +22,6 @@ class GoodsAdmin(admin.ModelAdmin):
 
     def show_thumbs(self, obj):
         thumbs = obj.imgs
-        print('thumbs ==> ', thumbs)
         ret = ''
         if thumbs != None:
             imgs = thumbs.split(',')

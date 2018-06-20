@@ -1,0 +1,25 @@
+from enum import Enum, unique
+
+@unique
+class RetCode(Enum):
+    Success = 1
+    Error = -1
+    NoMore = 0
+
+@unique
+class DictResult(Enum):
+    Success = {
+        "code": RetCode.Success.value,
+        "message":"操作成功",
+        "data": None
+    }
+    Error = {
+        "code": RetCode.Error.value,
+        "message":"操作失败",
+        "data": None
+    }
+    NoMore = {
+        "code": RetCode.NoMore.value,
+        "message":"没有更多数据",
+        "data": None
+    }
