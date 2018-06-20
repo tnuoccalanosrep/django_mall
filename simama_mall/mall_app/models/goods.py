@@ -4,6 +4,11 @@ from . import base
 from .goods_type import GoodsType
 from mall_app.utils.qiniu_storage import QiniuStorage
 
+class GoodsManager(models.Manager):
+    def page_list(self, page_num, page_size):
+        index = (page_num - 1) * page_size
+        return super().raw('select * from goods order by create_time desc limit {}, {}'.format(index, page_size))
+
 class Goods(models.Model, base.BaseModel):
     goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型', on_delete=models.SET_NULL, null=True)
     code = models.CharField(max_length=50, verbose_name='商品编码')
@@ -20,15 +25,16 @@ class Goods(models.Model, base.BaseModel):
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
     enable = models.BooleanField(verbose_name='启用/禁用', default=True)
     is_recommend = models.BooleanField(verbose_name='是否推荐', default=False)
+    objects = GoodsManager()
+
     class Meta:
         app_label = 'mall_app'
         db_table = 'goods'
+
     def __str__(self):
         return self.name
+
     def toDict(self):
         d = super().toDict()
         d['goods_type'] = d['goods_type'].id
         return d
-    def getPaged(self, page_num, page_size):
-        index = (page_num - 1) * page_size
-        return Goods.objects.raw('select * from goods order by create_time desc limit {}, {}'.format(index, page_size))
