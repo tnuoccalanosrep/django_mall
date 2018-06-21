@@ -21,5 +21,4 @@ def list(request, page_num, page_size):
                 'list': goods
             }
             result['data'] = d
-        
     return JsonResponse(result)
