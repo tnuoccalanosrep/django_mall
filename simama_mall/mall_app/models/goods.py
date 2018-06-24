@@ -5,9 +5,10 @@ from .goods_type import GoodsType
 from mall_app.utils.qiniu_storage import QiniuStorage
 
 class GoodsManager(models.Manager):
-    def page_list(self, page_num, page_size):
-        index = (page_num - 1) * page_size
-        return super().raw('select * from goods order by create_time desc limit {}, {}'.format(index, page_size))
+    def page_simple_list(self, page_num, page_size):
+        offset = (page_num - 1) * page_size
+        end = page_num * page_size
+        return super().order_by('-create_time').values('id', 'name', 'img', 'origin_price', 'price')[offset : end]
 
 class Goods(models.Model, base.BaseModel):
     goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型', on_delete=models.SET_NULL, null=True)
