@@ -34,8 +34,3 @@ class Goods(models.Model, base.BaseModel):
 
     def __str__(self):
         return self.name
-
-    def to_dict(self):
-        d = super().to_dict()
-        d['goods_type'] = d['goods_type'].id
-        return d
