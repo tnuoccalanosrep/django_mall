@@ -13,7 +13,7 @@ def list(request, page_num, page_size):
     total = Goods.objects.count()
     result = DictResult.NoMore.value
     if total > 0:
-        goods = [g.to_dict() for g in Goods.objects.page_list(page_num, page_size)]
+        goods = [d for d in Goods.objects.page_simple_list(page_num, page_size)]
         if goods != None and len(goods) > 0:
             result = DictResult.Success.value
             d = {
