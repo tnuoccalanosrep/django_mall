@@ -1,5 +1,5 @@
 from django.http import JsonResponse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_GET
 from django.views.decorators.csrf import csrf_exempt
 from mall_app.models.goods import Goods
 from mall_app.utils.decorators import json_page_params
@@ -21,4 +21,14 @@ def list(request, page_num, page_size):
                 'list': goods
             }
             result['data'] = d
+    return JsonResponse(result)
+
+@require_GET
+@csrf_exempt
+def detail(request, id):
+    goods = Goods.objects.values().get(id=id)
+    result = DictResult.NoMore.value
+    if goods != None:
+        result = DictResult.Success.value
+        result['data'] = goods
     return JsonResponse(result)
