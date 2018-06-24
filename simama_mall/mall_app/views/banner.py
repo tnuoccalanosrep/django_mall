@@ -6,7 +6,7 @@ from mall_app.models.banner import Banner
 @require_POST
 @csrf_exempt
 def list(request):
-    banners = [b.to_dict() for b in Banner.objects.all()]
+    banners = [b for b in Banner.objects.values('id', 'img')]
     result = {
         'code':'200',
         'data': banners,
