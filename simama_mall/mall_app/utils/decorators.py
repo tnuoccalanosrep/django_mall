@@ -7,14 +7,13 @@ def json_page_params(func):
         body = json.loads(request.body)
         if body is None:
             body = {
-                "pageNum": 1,
-                "pageSize": 2
+                "page_num": 1,
+                "page_size": 2
             }
-        if body['pageNum'] is None or int(body['pageNum']) < 1:
-            body['pageNum'] = 1
-        if body['pageSize'] is None or int(body['pageSize']) < 1:
-            body['pageSize'] = 2
-        kwargs['page_num'] = int(body['pageNum'])
-        kwargs['page_size'] = int(body['pageSize'])
+        if body['page_num'] is None or int(body['page_num']) < 1:
+            body['page_num'] = 1
+        if body['page_size'] is None or int(body['page_size']) < 1:
+            body['page_size'] = 2
+        kwargs = body
         return func(request, *args, **kwargs)
     return inner
