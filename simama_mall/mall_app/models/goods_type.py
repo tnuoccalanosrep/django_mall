@@ -5,7 +5,7 @@ class GoodsType(models.Model, base.BaseModel):
     code = models.CharField(max_length=50, verbose_name='商品类型编码')
     icon = models.ImageField(max_length=200, verbose_name='分类的icon')
     parent = models.ForeignKey('self', verbose_name='父类商品', default=-1, on_delete=models.SET_NULL,
-                               null=True, related_name='parent')
+                               null=True)
     name = models.CharField(max_length=100, verbose_name='商品类型')
     enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
     class Meta:
