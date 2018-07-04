@@ -3,4 +3,4 @@ from mall_app.models.goods_type import GoodsType
 
 @admin.register(GoodsType)
 class GoodsTypeAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'enable')
+    list_display = ('id', 'name', 'enabled')
