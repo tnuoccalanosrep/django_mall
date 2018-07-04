@@ -8,7 +8,7 @@ class GoodsManager(models.Manager):
     def page_simple_list(self, page_num, page_size, **kwargs):
         offset = (page_num - 1) * page_size
         end = page_num * page_size
-        result = super().filter(enable=True).order_by('-create_time').values('id','summary', 'name', 'img', 'origin_price', 'price')
+        result = super().filter(enabled=True).order_by('-create_time').values('id','summary', 'name', 'img', 'origin_price', 'price')
         if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id'] != None:
             result = result.filter(goods_type_id=kwargs['goods_type_id'])
         return result[offset : end]
