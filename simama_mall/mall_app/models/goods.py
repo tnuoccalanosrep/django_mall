@@ -27,7 +27,7 @@ class Goods(models.Model, base.BaseModel):
     price = models.FloatField(verbose_name='商品现价')
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
-    enable = models.BooleanField(verbose_name='启用/禁用', default=True)
+    enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
     is_recommend = models.BooleanField(verbose_name='是否推荐', default=False)
     objects = GoodsManager()
 
