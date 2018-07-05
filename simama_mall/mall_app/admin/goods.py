@@ -7,8 +7,9 @@ import time
 @admin.register(Goods)
 class GoodsAdmin(admin.ModelAdmin):
     list_filter = ('id', 'name', 'summary')
+    list_display = ('name', 'code', 'img', 'price', 'enabled')
     fields = ('goods_type', 'code', 'name', 'summary', 'img', 'show_thumb', 'show_imgs', 
-    'show_thumbs', 'content', 'origin_price', 'price', 'enable', 'is_recommend')
+    'show_thumbs', 'content', 'origin_price', 'price', 'enabled', 'is_recommend')
     readonly_fields = ('show_thumb', 'show_thumbs', 'show_imgs')
 
     def show_thumb(self, obj):

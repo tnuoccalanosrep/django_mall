@@ -1,7 +1,9 @@
 import time
 from django.core.files.storage import Storage
 from .image_helper import ImageHelper
+from django.utils.deconstruct import deconstructible
 
+@deconstructible
 class QiniuStorage(Storage):
 
     def __init__(self):

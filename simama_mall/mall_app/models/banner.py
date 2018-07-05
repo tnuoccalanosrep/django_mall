@@ -15,6 +15,8 @@ class Banner(models.Model, base.BaseModel):
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
     enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
     class Meta:
+        verbose_name = 'Banner'
+        verbose_name_plural = 'Banner管理'
         app_label = 'mall_app'
         db_table = 'banner'
     def __str__(self):

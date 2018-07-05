@@ -8,13 +8,15 @@ class GoodsManager(models.Manager):
     def page_simple_list(self, page_num, page_size, **kwargs):
         offset = (page_num - 1) * page_size
         end = page_num * page_size
-        result = super().filter(enable=True).order_by('-create_time').values('id','summary', 'name', 'img', 'origin_price', 'price')
+        result = super().filter(enabled=True).order_by('-create_time')\
+                        .values('id', 'summary', 'name', 'img', 'origin_price', 'price')
         if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id'] != None:
             result = result.filter(goods_type_id=kwargs['goods_type_id'])
         return result[offset : end]
 
 class Goods(models.Model, base.BaseModel):
-    goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型', on_delete=models.SET_NULL, null=True)
+    goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型',
+                                   on_delete=models.SET_NULL, null=True, blank=True)
     code = models.CharField(max_length=50, verbose_name='商品编码')
     name = models.CharField(max_length=100, verbose_name='商品名称')
     summary = models.CharField(max_length=100, verbose_name='商品简介', blank=True)
@@ -27,11 +29,13 @@ class Goods(models.Model, base.BaseModel):
     price = models.FloatField(verbose_name='商品现价')
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
-    enable = models.BooleanField(verbose_name='启用/禁用', default=True)
+    enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
     is_recommend = models.BooleanField(verbose_name='是否推荐', default=False)
     objects = GoodsManager()
 
     class Meta:
+        verbose_name = '商品'
+        verbose_name_plural = '商品管理'
         app_label = 'mall_app'
         db_table = 'goods'
 

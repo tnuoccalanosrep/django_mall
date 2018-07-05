@@ -1,0 +1,17 @@
+from django.db import models
+from .goods import Goods
+
+class GoodsSpec(models.Model):
+    goods = models.ForeignKey(Goods, verbose_name='商品', on_delete=models.CASCADE)
+    name = models.CharField(verbose_name='规格名称', max_length=200)
+    price = models.FloatField(verbose_name='价格')
+    enabled = models.BooleanField(verbose_name='是否启用', default=True)
+
+    class Meta:
+        verbose_name = '商品规格'
+        verbose_name_plural = '商品规格'
+        app_label = 'mall_app'
+        db_table = 'goods_spec'
+
+    def __str__(self):
+        return self.name
