@@ -3,4 +3,4 @@ from mall_app.models.goods_spec import GoodsSpec
 
 @admin.register(GoodsSpec)
 class GoodsSpecAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'price', 'enabled')
+    list_display = ('name', 'price', 'enabled')
