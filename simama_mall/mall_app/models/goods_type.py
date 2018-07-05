@@ -10,8 +10,12 @@ class GoodsType(models.Model, base.BaseModel):
                                null=True, blank=True)
     name = models.CharField(max_length=100, verbose_name='商品类型')
     enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
+
     class Meta:
+        verbose_name = '商品分类'
+        verbose_name_plural = '商品分类'
         app_label = 'mall_app'
         db_table = 'goods_type'
+
     def __str__(self):
         return self.name

@@ -34,6 +34,8 @@ class Goods(models.Model, base.BaseModel):
     objects = GoodsManager()
 
     class Meta:
+        verbose_name = '商品'
+        verbose_name_plural = '商品管理'
         app_label = 'mall_app'
         db_table = 'goods'
 
