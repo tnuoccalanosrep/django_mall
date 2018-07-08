@@ -1,8 +1,13 @@
 from django.contrib import admin
 from mall_app.models.goods import Goods
+from mall_app.models.goods_spec import GoodsSpec
 from django.utils.html import format_html
 from mall_app.utils.image_helper import ImageHelper
 import time
+
+class SpecsInline(admin.TabularInline):
+    model = GoodsSpec
+    extra = 1
 
 @admin.register(Goods)
 class GoodsAdmin(admin.ModelAdmin):
@@ -11,6 +16,7 @@ class GoodsAdmin(admin.ModelAdmin):
     fields = ('goods_type', 'code', 'name', 'summary', 'img', 'show_thumb', 'show_imgs',
               'show_thumbs', 'content', 'origin_price', 'price', 'enabled', 'is_recommend')
     readonly_fields = ('show_thumb', 'show_thumbs', 'show_imgs')
+    inlines = [SpecsInline]
 
     def show_thumb(self, obj):
         thumb = obj.img.name
