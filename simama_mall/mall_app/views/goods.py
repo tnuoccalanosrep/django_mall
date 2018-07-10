@@ -27,7 +27,10 @@ def list(request, page_num, page_size, **kwargs):
 @require_GET
 @csrf_exempt
 def detail(request, id):
-    goods = Goods.objects.values().get(id=id)
+    goods = Goods.objects.values().get(pk=id)
+    specs = Goods.objects.get(pk=id).specs.filter(enabled=True).values('id', 'name', 'price', 'stock')
+    if specs is not None and len(specs) > 0:
+        goods['specs'] = [spec for spec in specs]
     result = DictResult.NoMore.value
     if goods != None:
         result = DictResult.Success.value
