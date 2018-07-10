@@ -25,7 +25,7 @@ class Goods(models.Model, base.BaseModel):
     imgs = models.TextField(verbose_name='商品多角度图片', blank=True, default='')
     thumbs = models.TextField(verbose_name='商品多图缩略图', blank=True, default='')
     content = RichTextField(verbose_name='商品详情', blank=True, default='')
-    origin_price = models.FloatField(verbose_name='商品原价', default=0)
+    origin_price = models.FloatField(verbose_name='商品原价', default=0, blank=True, null=True)
     price = models.FloatField(verbose_name='商品现价')
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
