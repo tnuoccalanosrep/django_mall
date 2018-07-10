@@ -6,6 +6,7 @@ class GoodsSpec(models.Model):
                               related_name='specs', related_query_name='spec')
     name = models.CharField(verbose_name='规格名称', max_length=200)
     price = models.FloatField(verbose_name='价格')
+    stock = models.IntegerField(verbose_name='库存', blank=True, null=True)
     enabled = models.BooleanField(verbose_name='是否启用', default=True)
 
     class Meta:
