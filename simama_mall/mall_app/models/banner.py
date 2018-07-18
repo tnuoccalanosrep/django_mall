@@ -1,11 +1,6 @@
-import os
-
 from django.db import models
-from simama_mall.settings import MEDIA_ROOT
-# from mall_app.utils.image_helper import ImageHelper
 from mall_app.utils.qiniu_storage import QiniuStorage
 from . import base
-import time
 
 class Banner(models.Model, base.BaseModel):
     name = models.CharField(max_length=50, verbose_name='图片名称', blank=True)
