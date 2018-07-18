@@ -83,7 +83,7 @@ DATABASES = {
         'PASSWORD': 'simamastq@123456',
         'HOST': '58.87.83.246',
         'PORT': '63267',
-        'CONN_MAX_AGE':200
+        'CONN_MAX_AGE': 200
     }
 }
 
