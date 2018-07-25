@@ -27,6 +27,7 @@ class Goods(models.Model, base.BaseModel):
     content = RichTextField(verbose_name='商品详情', blank=True, default='')
     origin_price = models.FloatField(verbose_name='商品原价', default=0, blank=True, null=True)
     price = models.FloatField(verbose_name='商品现价')
+    stock = models.IntegerField(verbose_name='库存', blank=True, null=True)
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
     enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
