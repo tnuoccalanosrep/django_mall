@@ -8,3 +8,12 @@ class Order(models.Model):
     price = models.DecimalField(verbose_name='订单价格', max_digits=10, decimal_places=2)
     creaet_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
+
+    class Meta:
+        verbose_name = '订单'
+        verbose_name_plural = '订单管理'
+        app_label = 'mall_app'
+        db_table = 'order'
+    
+    def __str__(self):
+        return self.user.name

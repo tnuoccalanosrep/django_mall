@@ -13,3 +13,12 @@ class OrderDetail(models.Model):
     total_price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='总价')
     creaet_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
+
+    class Meta:
+        verbose_name = '订单详情'
+        verbose_name_plural = '订单详情管理'
+        app_label = 'mall_app'
+        db_table = 'order_detail'
+
+    def __str__(self):
+        return self.goods.name
