@@ -39,7 +39,7 @@ def detail(request, id):
 
 @require_GET
 @csrf_exempt
-def type(request):
+def goods_type(request):
     result = DictResult.NoMore.value
     types = [d for d in GoodsType.objects.values('id', 'name')]
     if types != None and len(types) > 0:
