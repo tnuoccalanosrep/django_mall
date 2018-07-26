@@ -2,3 +2,8 @@ from .banner import *
 from .goods import *
 from .goods_type import *
 from .goods_spec import *
+from .user import *
+from .address import *
+from .order import *
+from .order_detail import *
+from .cart import *
