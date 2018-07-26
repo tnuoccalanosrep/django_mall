@@ -1,0 +1,23 @@
+from django.db import models
+from mall_app.utils.qiniu_storage import QiniuStorage
+
+class User(models.Model):
+    name = models.CharField(verbose_name='用户名称', max_length=50)
+    nickname = models.CharField(verbose_name='用户昵称', max_length=50)
+    sex = models.SmallIntegerField(verbose_name='性别', max_length=1)
+    avatar = models.ImageField(verbose_name='用户头像原图', storage=QiniuStorage())
+    avatar_thumb = models.CharField(verbose_name='用户头像缩略图', blank=True)
+    mobile = models.CharField(verbose_name='手机', max_length=20)
+    enabled = models.BooleanField(verbose_name='启用/禁用', default=True)
+    create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
+    update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
+    login_status = models.BooleanField(verbose_name='登录状态', default=False)
+
+    class Meta:
+        verbose_name = '用户'
+        verbose_name_plural = '用户管理'
+        app_label = 'mall_app'
+        db_table = 'user'
+
+    def __str__(self):
+        return self.name
