@@ -1,0 +1,23 @@
+from django.db import models
+from .user import User
+
+class Address(models.Model):
+    user = models.ForeignKey(User, verbose_name='用户Id', on_delete=models.CASCADE)
+    receiver_name = models.CharField(verbose_name='收货人', max_length=50)
+    mobile = models.CharField(verbose_name='联系方式', max_length=20)
+    province = models.CharField(verbose_name='省份', max_length=30)
+    city = models.CharField(verbose_name='市', max_length=30)
+    district = models.CharField(verbose_name='区', max_length=30)
+    detail = models.CharField(verbose_name='详细地址', max_length=100)
+    is_default = models.BooleanField(verbose_name='是否默认地址', default=False)
+    creaet_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
+    update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
+
+    class Meta:
+        verbose_name = '收货地址'
+        verbose_name_plural = '收货地址管理'
+        app_label = 'mall_app'
+        db_table = 'user'
+
+    def __str__(self):
+        return self.detail
