@@ -14,10 +14,10 @@ def login(request):
     if str(request.body).strip() != '':
         data = json.loads(request.body)
         if data.__contains__('open_id'):
-            info = UserWechatInfo.objects.filter(open_id=data['open_id']).values('user_id')
+            info = UserWechatInfo.objects.filter(open_id=data['open_id']).values('user_id').first()
             if info is not None:
-                user = User.objects.filter(pk=info['user_id']).values('id', 'name', 
-                'nickname', 'avatar', 'avatar_thumb', 'mobile')
+                user = User.objects.filter(pk=int(info['user_id'])).values('id', 'name', 
+                'nickname', 'avatar', 'avatar_thumb', 'mobile').first()
                 result['data'] = user
                 return JsonResponse(result)
     result = DictResult.Error.value
