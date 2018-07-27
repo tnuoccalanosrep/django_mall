@@ -7,7 +7,7 @@ class Cart(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='用户id')
     goods = models.ForeignKey(Goods, on_delete=models.CASCADE, verbose_name='商品id')
     goods_spec = models.ForeignKey(GoodsSpec, on_delete=models.CASCADE, verbose_name='商品属性id')
-    amount = models.PositiveIntegerField(max_length=20, verbose_name='购买数量')
+    amount = models.PositiveIntegerField(verbose_name='购买数量')
     price  = models.DecimalField(verbose_name='单价', max_digits=10, decimal_places=2)
     total_price = models.DecimalField(verbose_name='总价', max_digits=10, decimal_places=2)
 
