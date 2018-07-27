@@ -16,7 +16,7 @@ class Address(models.Model):
         verbose_name = '收货地址'
         verbose_name_plural = '收货地址管理'
         app_label = 'mall_app'
-        db_table = 'user'
+        db_table = 'address'
 
     def __str__(self):
         return self.detail
