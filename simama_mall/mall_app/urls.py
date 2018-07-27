@@ -5,5 +5,6 @@ urlpatterns = [
     path('banner/list', views.banner.list),
     path('goods/list', views.goods.list),
     path('goods/<int:id>', views.goods.detail),
-    path('goods/type', views.goods.goods_type)
+    path('goods/type', views.goods.goods_type),
+    path('user/login', views.user.login)
 ]
