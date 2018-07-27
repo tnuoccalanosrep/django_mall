@@ -1,5 +1,8 @@
+from django.http import JsonResponse
 from functools import wraps
 import json
+from .enums import DictResult
+from .jwt_helper import JWTHelper
 
 def json_page_params(func):
     @wraps(func)
@@ -11,5 +14,17 @@ def json_page_params(func):
             if body.__contains__('page_size') is False or int(body['page_size']) < 1:
                 body['page_size'] = 3
             kwargs = body
+        return func(request, *args, **kwargs)
+    return inner
+
+def authentication(func):
+    @wraps(func)
+    def inner(request, *args, **kwargs):
+        token = request.META.get('HTTP_TOKEN')
+        if token is None:
+            return JsonResponse(DictResult.TokenError.value)
+        else:
+            jwt = JWTHelper()
+            print(jwt.decode(token))
         return func(request, *args, **kwargs)
     return inner

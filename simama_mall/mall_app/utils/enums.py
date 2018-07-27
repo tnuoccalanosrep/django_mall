@@ -4,7 +4,8 @@ from enum import Enum, unique
 class RetCode(Enum):
     Success = 1
     Error = -1
-    NoMore = 0
+    NoMore = 2
+    TokenError = 0
 
 @unique
 class DictResult(Enum):
@@ -21,5 +22,10 @@ class DictResult(Enum):
     NoMore = {
         "code": RetCode.NoMore.value,
         "message":"没有更多数据",
+        "data": None
+    }
+    TokenError = {
+        "code": RetCode.TokenError.value,
+        "message": "请先登录",
         "data": None
     }

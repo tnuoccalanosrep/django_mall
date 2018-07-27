@@ -18,8 +18,9 @@ def login(request):
             if info is not None:
                 user = User.objects.filter(pk=int(info['user_id'])).values('id', 'name', 
                 'nickname', 'avatar', 'avatar_thumb', 'mobile').first()
-                result['data'] = user
-                return JsonResponse(result)
+                if user is not None:
+                    result['data'] = user
+                    return JsonResponse(result)
     result = DictResult.Error.value
     result['data'] = '参数有误'
     return JsonResponse(result)
