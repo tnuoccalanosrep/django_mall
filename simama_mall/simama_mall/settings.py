@@ -25,7 +25,7 @@ SECRET_KEY = '14f8rdmuq1ll#d7zm_6wjn40$q8f94^zrl(c(v850ookh4=f4t'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
