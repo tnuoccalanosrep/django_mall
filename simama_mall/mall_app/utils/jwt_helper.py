@@ -6,15 +6,16 @@ from .singleton import Singleton
 class JWTHelper(Singleton):
 
     def __init__(self):
-
         with open(os.path.join(BASE_DIR, 'pri.pem'), r'r') as f:
-             self.pri_key = f.read().encode()
+            self.pri_key = f.read().encode()
         with open(os.path.join(BASE_DIR, 'pub.pem'), r'r') as f:
             self.pub_key = f.read().encode()
-    '''
-    pay_load: a dictionary
-    '''
+
     def encode(self, pay_load):
+        """
+        pay_load: a dictionary
+        return: str
+        """
         result = jwt.encode(pay_load, self.pri_key, algorithm='RS256')
         return result
 

@@ -1,33 +1,46 @@
 import json
 from django.http import JsonResponse
-from django.views.decorators.http import require_POST, require_GET
+from django.views.decorators.http import require_GET
 from django.views.decorators.csrf import csrf_exempt
 from mall_app.models.user import User
 from mall_app.models.user_wechat_info import UserWechatInfo
 from mall_app.utils.enums import DictResult
 from mall_app.utils.jwt_helper import JWTHelper
+from simama_mall.settings import APP_ID, APP_SEC
 
 
-@require_POST
+@require_GET
 @csrf_exempt
-def login(request):
+def login(request, code):
     result = DictResult.Success.value
-    if str(request.body).strip() != '':
-        data = json.loads(request.body)
-        if data.__contains__('open_id'):
-            info = UserWechatInfo.objects.find_user_id_by_open_id(data['open_id'])
-            if info is not None:
-                user = User.objects.find_by_id(info['user_id'])
-                if user is not None:
-                    user['token'] = gen_token(user['id'])
-                    user['authorized'] = True
-                    result['data'] = user
-                    return JsonResponse(result)
-            else :
-                return JsonResponse({'authorized': False, 'open_id': data['open_id']})
+    open_id = get_open_id(code)
+    info = UserWechatInfo.objects.find_user_id_by_open_id(open_id)
+    if info is not None:
+        user = User.objects.find_by_id(info['user_id'])
+        if user is not None:
+            user['token'] = gen_token(user['id'])
+            user['authorized'] = True
+            result['data'] = user
+            return JsonResponse(result)
+        else:
+            return JsonResponse({'authorized': False, 'open_id': open_id})
     result = DictResult.Error.value
     result['data'] = '参数有误'
     return JsonResponse(result)
+
+def get_open_id(code):
+    import requests
+    url = 'https://api.weixin.qq.com/sns/jscode2session'
+    param = {
+        'appid': APP_ID,
+        'secret': APP_SEC,
+        'js_code': code,
+        'grant_type': 'authorization_code'
+    }
+    result = requests.get(url, params=param)
+    if result:
+        print(result)
+    return str(result)
 
 def gen_token(user_id):
     jwt_helper = JWTHelper()

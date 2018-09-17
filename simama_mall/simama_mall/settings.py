@@ -131,3 +131,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = ''
 
 CKEDITOR_UPLOAD_PATH = os.path.join(BASE_DIR, 'media/ckeditor')
+
+APP_ID = 'wx7029d794e792eb72'
+
+APP_SEC = '2c454925f4a4c987e87f4dd1713e0952'
