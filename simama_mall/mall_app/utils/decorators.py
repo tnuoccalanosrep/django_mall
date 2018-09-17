@@ -20,11 +20,13 @@ def json_page_params(func):
 def authentication(func):
     @wraps(func)
     def inner(request, *args, **kwargs):
-        token = request.META.get('HTTP_TOKEN')
+        token = request.META.get('HTTP_AUTH')
         if token is None:
             return JsonResponse(DictResult.TokenError.value)
         else:
             jwt = JWTHelper()
-            print(jwt.decode(token))
+            d = jwt.decode(token)
+            if d is not None:
+                kwargs['user_id'] = d['user_id']
         return func(request, *args, **kwargs)
     return inner

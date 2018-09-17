@@ -1,11 +1,16 @@
 from django.db import models
 from .user import User
 
+class UserWechatInfoManager(models.Manager):
+    def find_user_id_by_open_id(self, open_id):
+        return super().filter(open_id=open_id).values('user_id').first()
+
 class UserWechatInfo(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='用户id')
     union_id = models.CharField(max_length=50, verbose_name='用户相关的unionId')
     app_id = models.CharField(max_length=50, verbose_name='应用的appId')
     open_id = models.CharField(max_length=50, verbose_name='对应的openId')
+    objects = UserWechatInfoManager()
     class Meta:
         verbose_name = '用户微信信息'
         verbose_name_plural = '用户信息管理（微信）'

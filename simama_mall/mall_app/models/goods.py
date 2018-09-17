@@ -12,7 +12,7 @@ class GoodsManager(models.Manager):
                         .values('id', 'summary', 'name', 'img', 'origin_price', 'price')
         if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id'] != None:
             result = result.filter(goods_type_id=kwargs['goods_type_id'])
-        return result[offset : end]
+        return [d for d in result[offset : end]]
 
 class Goods(models.Model, base.BaseModel):
     goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型',

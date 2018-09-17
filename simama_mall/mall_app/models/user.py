@@ -1,6 +1,11 @@
 from django.db import models
 from mall_app.utils.qiniu_storage import QiniuStorage
 
+class UserManager(models.Manager):
+    def find_by_id(self, id):
+        return super().filter(pk=int(id)).values('id', 'name', 
+                'nickname', 'avatar', 'avatar_thumb', 'mobile').first()
+
 class User(models.Model):
     name = models.CharField(verbose_name='用户名称', max_length=50)
     nickname = models.CharField(verbose_name='用户昵称', max_length=50)
@@ -12,6 +17,7 @@ class User(models.Model):
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
     login_status = models.BooleanField(verbose_name='登录状态', default=False)
+    objects = UserManager()
 
     class Meta:
         verbose_name = '用户'
