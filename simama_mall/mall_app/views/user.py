@@ -39,7 +39,8 @@ def get_open_id(code):
     }
     result = requests.get(url, params=param)
     if result:
-        print(result.body)
+        data = json.loads(result.text)
+        print(data)
     return str(result)
 
 def gen_token(user_id):
