@@ -10,7 +10,7 @@ class Address(models.Model):
     district = models.CharField(verbose_name='区', max_length=30)
     detail = models.CharField(verbose_name='详细地址', max_length=100)
     is_default = models.BooleanField(verbose_name='是否默认地址', default=False)
-    creaet_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
+    create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
     class Meta:
         verbose_name = '收货地址'

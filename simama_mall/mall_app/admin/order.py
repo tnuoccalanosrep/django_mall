@@ -3,4 +3,4 @@ from mall_app.models.order import Order
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_filter = ('user', 'order_no', 'order_status')
+    list_filter = ('order_no', 'status')
