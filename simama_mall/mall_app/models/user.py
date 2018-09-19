@@ -10,7 +10,7 @@ class User(models.Model):
     name = models.CharField(verbose_name='用户名称', max_length=50)
     nickname = models.CharField(verbose_name='用户昵称', max_length=50)
     sex = models.SmallIntegerField(verbose_name='性别')
-    avatar = models.ImageField(verbose_name='用户头像原图', storage=QiniuStorage())
+    avatar = models.ImageField(verbose_name='用户头像原图', storage=QiniuStorage(), max_length=200)
     avatar_thumb = models.CharField(max_length=200, verbose_name='用户头像缩略图', blank=True)
     mobile = models.CharField(verbose_name='手机', max_length=20)
     enabled = models.BooleanField(verbose_name='启用/禁用', default=True, blank=True)
