@@ -18,12 +18,13 @@ def login(request, code):
     if info is not None:
         user = User.objects.find_by_id(info['user_id'])
         if user is not None:
+            user['open_id'] = open_id
             user['token'] = gen_token(user['id'])
             user['authorized'] = True
             result['data'] = user
-            return JsonResponse(result)
         else:
-            return JsonResponse({'authorized': False, 'open_id': open_id})
+            result['data'] = {'authorized': False, 'open_id': open_id}
+        return JsonResponse(result)
     result = DictResult.Error.value
     result['data'] = '参数有误'
     return JsonResponse(result)
@@ -37,11 +38,16 @@ def get_open_id(code):
         'js_code': code,
         'grant_type': 'authorization_code'
     }
-    result = requests.get(url, params=param)
-    if result:
-        data = json.loads(result.text)
-        print(data)
-    return str(result)
+    try:
+        result = requests.get(url, params=param)
+        if result:
+            data = json.loads(result.text)
+            print(data)
+        return str(result)
+    except Exception as e:
+        print(e)
+        return ''
+    
 
 def gen_token(user_id):
     jwt_helper = JWTHelper()
