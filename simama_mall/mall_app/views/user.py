@@ -13,8 +13,7 @@ from simama_mall.settings import APP_ID, APP_SEC
 @csrf_exempt
 def login(request, code):
     result = DictResult.Success.value
-    wechat_result = get_open_id(code)
-    open_id = wechat_result['openid']
+    open_id = get_open_id(code)
     info = UserWechatInfo.objects.find_user_id_by_open_id(open_id)
     if info is not None:
         user = User.objects.find_by_id(info['user_id'])
@@ -40,11 +39,11 @@ def get_open_id(code):
         result = requests.get(url, params=param)
         if result:
             data = json.loads(result.text)
-            print(data)
-        return str(result)
+            if data.__contains__('openid'):
+                return data['openid']
     except Exception as e:
         print(e)
-        return ''
+    return ''
     
 
 def gen_token(user_id):
