@@ -41,7 +41,7 @@ def detail(request, id):
 @csrf_exempt
 def goods_type(request):
     result = DictResult.NoMore.value
-    types = [d for d in GoodsType.objects.values('id', 'name')]
+    types = [d for d in GoodsType.objects.order_by('code').values('id', 'name')]
     if types != None and len(types) > 0:
         result = DictResult.Success.value
         result['data'] = types
