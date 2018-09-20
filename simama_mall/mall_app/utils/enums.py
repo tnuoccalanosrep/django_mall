@@ -6,6 +6,7 @@ class RetCode(Enum):
     Error = -1
     NoMore = 2
     TokenError = 0
+    RequireAppId = 3
 
 @unique
 class DictResult(Enum):
@@ -27,5 +28,10 @@ class DictResult(Enum):
     TokenError = {
         "code": RetCode.TokenError.value,
         "message": "请先登录",
+        "data": None
+    }
+    RequireAppId = {
+        "code": RetCode.RequireAppId.value,
+        "message": "header缺少appId",
         "data": None
     }

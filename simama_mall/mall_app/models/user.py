@@ -7,12 +7,12 @@ class UserManager(models.Manager):
                 'nickname', 'sex', 'avatar', 'avatar_thumb', 'mobile').first()
 
 class User(models.Model):
-    name = models.CharField(verbose_name='用户名称', max_length=50)
-    nickname = models.CharField(verbose_name='用户昵称', max_length=50)
+    name = models.CharField(verbose_name='用户名称', max_length=50, null=True)
+    nickname = models.CharField(verbose_name='用户昵称', max_length=50, null=True)
     sex = models.SmallIntegerField(verbose_name='性别')
     avatar = models.ImageField(verbose_name='用户头像原图', storage=QiniuStorage(), max_length=200)
     avatar_thumb = models.CharField(max_length=200, verbose_name='用户头像缩略图', blank=True)
-    mobile = models.CharField(verbose_name='手机', max_length=20)
+    mobile = models.CharField(verbose_name='手机', max_length=20, null=True)
     enabled = models.BooleanField(verbose_name='启用/禁用', default=True, blank=True)
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)

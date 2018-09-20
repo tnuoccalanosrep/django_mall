@@ -6,25 +6,42 @@ from mall_app.models.user import User
 from mall_app.models.user_wechat_info import UserWechatInfo
 from mall_app.utils.enums import DictResult
 from mall_app.utils.jwt_helper import JWTHelper
-from simama_mall.settings import APP_ID, APP_SEC
+from mall_app.utils import random_util
+from simama_mall.settings import APP_ID, APP_SEC, DEFAULT_AVATAR
 
 
 @require_GET
 @csrf_exempt
 def login(request, code):
     result = DictResult.Success.value
+    app_id = request.META.get('HTTP_APPID')
+    if app_id is None:
+        return JsonResponse(DictResult.RequireAppId.value)
     open_id = get_open_id(code)
-    info = UserWechatInfo.objects.find_user_id_by_open_id(open_id)
+    info = UserWechatInfo.objects.find_wechat_user(app_id, open_id)
     if info is not None:
         user = User.objects.find_by_id(info['user_id'])
         if user is not None:
             user['open_id'] = open_id
             user['token'] = gen_token(user['id'])
-            user['authorized'] = True
+            user['authorized'] = True if info['union_id'] is not None and len(info['union_id']) > 0 else False
             result['data'] = user
     else:
-        result['data'] = {'authorized': False, 'open_id': open_id}
+        user = create_user(app_id, open_id)
+        user['open_id'] = open_id
+        user['token'] = gen_token(user['id'])
+        user['authorized'] = False
+        result['data'] = user
     return JsonResponse(result)
+
+def create_user(app_id, open_id):
+    user_name = '用户' + random_util.random_str(6)
+    user = User(name=user_name, nickname=user_name, sex=1, 
+    avatar=DEFAULT_AVATAR, avatar_thumb=DEFAULT_AVATAR)
+    user.save()
+    wechat_info = UserWechatInfo(user=user, app_id=app_id, open_id=open_id)
+    wechat_info.save()
+    return user.values()
 
 def get_open_id(code):
     import requests
