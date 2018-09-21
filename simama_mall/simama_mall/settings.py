@@ -78,7 +78,7 @@ WSGI_APPLICATION = 'simama_mall.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'mall_back',
+        'NAME': 'mall',
         'USER': 'mall_user',
         'PASSWORD': 'simamastq@123456',
         'HOST': '58.87.83.246',
