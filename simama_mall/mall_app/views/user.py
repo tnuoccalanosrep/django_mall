@@ -24,6 +24,7 @@ def login(request, code):
         return JsonResponse(DictResult.RequireAppId.value)
     # 获取微信登录信息
     login_info = get_login_info(code)
+    print('session_key = {}'.format(login_info['session_key']))
     open_id = login_info['openid']
     info = UserWechatInfo.objects.find_wechat_user(app_id, login_info['openid'])
     user = {}
