@@ -34,7 +34,7 @@ def login(request, code):
         user = create_user(app_id, open_id)
     user['open_id'] = open_id
     user['token'] = gen_token(user['id'], login_info['session_key'])
-    user['authorized'] = True if info['union_id'] else False
+    user['authorized'] = info['authorized']
     result['data'] = user
     return JsonResponse(result)
 
@@ -55,8 +55,8 @@ def sync(request, **kwargs):
     user = User.objects.get(pk=kwargs['user_id'])
     if user:
         update_user(user, user_info)
-        if user_info.__contains__('unionId'):
-            update_user_wechat_info(user_info['openId'], app_id, user_info['unionId'])
+        union_id = user_info['unionId'] if user_info.__contains__('unionId') else None
+        update_user_wechat_info(user_info['openId'], app_id, union_id)
     return JsonResponse(DictResult.Success.value)
 
 
@@ -127,4 +127,5 @@ def update_user_wechat_info(open_id, app_id, union_id):
     data = UserWechatInfo.objects.filter(open_id=open_id, app_id=app_id).first()
     if data:
         data.union_id = union_id
+        data.authorized = True
         data.save()
