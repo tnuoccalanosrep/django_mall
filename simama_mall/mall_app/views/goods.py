@@ -15,7 +15,7 @@ def list(request, page_num, page_size, **kwargs):
     result = DictResult.NoMore.value
     if total > 0:
         goods = Goods.objects.page_simple_list(page_num, page_size, **kwargs)
-        if goods != None and len(goods) > 0:
+        if goods and len(goods) > 0:
             result = DictResult.Success.value
             d = {
                 'total': total,
@@ -29,10 +29,10 @@ def list(request, page_num, page_size, **kwargs):
 def detail(request, id):
     goods = Goods.objects.values().get(pk=id)
     specs = Goods.objects.get(pk=id).specs.filter(enabled=True).values('id', 'name', 'price', 'stock')
-    if specs is not None and len(specs) > 0:
+    if specs and len(specs) > 0:
         goods['specs'] = [spec for spec in specs]
     result = DictResult.NoMore.value
-    if goods != None:
+    if goods:
         result = DictResult.Success.value
         result['data'] = goods
     return JsonResponse(result)
@@ -42,7 +42,7 @@ def detail(request, id):
 def goods_type(request):
     result = DictResult.NoMore.value
     types = [d for d in GoodsType.objects.order_by('code').values('id', 'name')]
-    if types != None and len(types) > 0:
+    if types and len(types) > 0:
         result = DictResult.Success.value
         result['data'] = types
     return JsonResponse(result)
