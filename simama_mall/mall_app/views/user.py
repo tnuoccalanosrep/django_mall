@@ -113,8 +113,8 @@ def update_user(user, user_info):
     """
     更新用户数据
     """
-    user.avatar = user_info['avatar']
-    user.avatar_thumb = user_info['avatar']
+    user.avatar = user_info['avatarUrl']
+    user.avatar_thumb = user_info['avatarUrl']
     user.sex = user_info['sex']
     user.nickname = user_info['nickname']
     user.save()
