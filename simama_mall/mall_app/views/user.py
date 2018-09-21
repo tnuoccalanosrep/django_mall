@@ -48,13 +48,13 @@ def sync(request, **kwargs):
     data = json.loads(request.body)
     if not data['iv'] or not data['encrypted_data']:
         return JsonResponse(DictResult.Error.value)
-    user_info = get_wechat_user_info(data, kwargs['session_key'])
+    app_id = request.META.get('HTTP_APPID')
+    if app_id is None:
+        return JsonResponse(DictResult.RequireAppId.value)
+    user_info = get_wechat_user_info(data, app_id, kwargs['session_key'])
     user = User.objects.get(pk=kwargs['user_id'])
     if user:
         update_user(user, user_info)
-        app_id = request.META.get('HTTP_APPID')
-        if app_id is None:
-            return JsonResponse(DictResult.RequireAppId.value)
         update_user_wechat_info(user_info['openId'], app_id, user_info['unionId'])
     return JsonResponse(DictResult.Success.value)
 
@@ -104,10 +104,10 @@ def gen_token(user_id, session_key):
     token = jwt_helper.encode({'user_id': user_id, 'session_key': session_key})
     return token.decode()
 
-def get_wechat_user_info(data, session_key):
+def get_wechat_user_info(data, app_id, session_key):
     from mall_app.utils.wechat_helper import WechatHelper
-    helper = WechatHelper(APP_ID, session_key)
-    return helper.decrypt(data['iv'], data['encrypted_data'])
+    helper = WechatHelper(app_id, session_key)
+    return helper.decrypt(data['encrypted_data'], data['iv'])
 
 def update_user(user, user_info):
     """

@@ -7,7 +7,7 @@ class WechatHelper:
         self.appId = appId
         self.sessionKey = sessionKey
 
-    def decrypt(self, encryptedData, iv):
+    def decrypt(self, iv, encryptedData):
         # base64 decode
         sessionKey = base64.b64decode(self.sessionKey)
         encryptedData = base64.b64decode(encryptedData)
