@@ -41,8 +41,21 @@ def login(request, code):
 @csrf_exempt
 @authentication
 def sync(request, **kwargs):
-    # request.body
-    user = User.objects.find_by_id(kwargs['user_id'])
+    # request.body = {'iv', 'encrypted_data'}
+    if not request.body:
+        return JsonResponse(DictResult.Error.value)
+    data = json.loads(request.body)
+    if not data['iv'] or not data['encrypted_data']:
+        return JsonResponse(DictResult.Error.value)
+    user_info = get_wechat_user_info(data, kwargs['session_key'])
+    user = User.objects.get(pk=kwargs['user_id'])
+    if user:
+        update_user(user, user_info)
+        app_id = request.META.get('HTTP_APPID')
+        if app_id is None:
+            return JsonResponse(DictResult.RequireAppId.value)
+        update_user_wechat_info(user_info['openId'], app_id, user_info['unionId'])
+    return JsonResponse(DictResult.Success.value)
 
 
 ##############----------------private method------------------################
@@ -89,3 +102,27 @@ def gen_token(user_id, session_key):
     jwt_helper = JWTHelper()
     token = jwt_helper.encode({'user_id': user_id, 'session_key': session_key})
     return token.decode()
+
+def get_wechat_user_info(data, session_key):
+    from mall_app.utils.wechat_helper import WechatHelper
+    helper = WechatHelper(APP_ID, session_key)
+    return helper.decrypt(data['iv'], data['encrypted_data'])
+
+def update_user(user, user_info):
+    """
+    更新用户数据
+    """
+    user.avatar = user_info['avatar']
+    user.avatar_thumb = user_info['avatar']
+    user.sex = user_info['sex']
+    user.nickname = user_info['nickname']
+    user.save()
+
+def update_user_wechat_info(open_id, app_id, union_id):
+    """
+    更新union_id
+    """
+    data = UserWechatInfo.objects.filter(open_id=open_id, app_id=app_id).first()
+    if data:
+        data.union_id = union_id
+        data.save()
