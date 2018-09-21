@@ -32,6 +32,7 @@ def login(request, code):
         user = User.objects.find_by_id(info['user_id'])
     else:
         user = create_user(app_id, open_id)
+        info = {'authorized': False}
     user['open_id'] = open_id
     user['token'] = gen_token(user['id'], login_info['session_key'])
     user['authorized'] = info['authorized']
