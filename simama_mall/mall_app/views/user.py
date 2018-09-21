@@ -76,7 +76,15 @@ def create_user(app_id, open_id):
     user.save()
     wechat_info = UserWechatInfo(user=user, app_id=app_id, open_id=open_id)
     wechat_info.save()
-    return User.objects.get(pk=user.id).values()
+    result = {
+        'id': user.id, 
+        'avatar': user.avatar, 
+        'avatar_thumb': user.avatar_thumb, 
+        'nickname': user.nickname,
+        'name': user.name,
+        'sex': user.sex
+    }
+    return result
 
 def get_login_info(code):
     """
