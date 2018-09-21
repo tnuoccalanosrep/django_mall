@@ -3,10 +3,8 @@ from .user import User
 
 class UserWechatInfoManager(models.Manager):
     def find_wechat_user(self, app_id, open_id):
-        data = super().filter(open_id=open_id, app_id=app_id)
-        if data:
-            return data.values('user_id', 'union_id', 'authorized').first()
-        return None
+        return super().filter(open_id=open_id, app_id=app_id)\
+                      .values('user_id', 'union_id', 'authorized').first()
 
 class UserWechatInfo(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='用户id')

@@ -3,11 +3,9 @@ from mall_app.utils.qiniu_storage import QiniuStorage
 
 class UserManager(models.Manager):
     def find_by_id(self, id):
-        user = super().filter(pk=int(id))
-        if user:
-            return user.values('id', 'name',
-                               'nickname', 'sex', 'avatar', 'avatar_thumb', 'mobile').first()
-        return None
+        return super().filter(pk=int(id))\
+                      .values('id', 'name', 'nickname', 'sex', 'avatar',
+                              'avatar_thumb', 'mobile').first()
 
 class User(models.Model):
     name = models.CharField(verbose_name='用户名称', max_length=50, null=True)
