@@ -55,7 +55,8 @@ def sync(request, **kwargs):
     user = User.objects.get(pk=kwargs['user_id'])
     if user:
         update_user(user, user_info)
-        update_user_wechat_info(user_info['openId'], app_id, user_info['unionId'])
+        if user_info.__contains__('unionId'):
+            update_user_wechat_info(user_info['openId'], app_id, user_info['unionId'])
     return JsonResponse(DictResult.Success.value)
 
 
