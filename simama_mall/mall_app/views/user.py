@@ -116,7 +116,7 @@ def update_user(user, user_info):
     user.avatar = user_info['avatarUrl']
     user.avatar_thumb = user_info['avatarUrl']
     user.sex = user_info['gender']
-    user.nickname = user_info['nickname']
+    user.nickname = user_info['nickName']
     user.save()
 
 def update_user_wechat_info(open_id, app_id, union_id):
