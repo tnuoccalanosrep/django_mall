@@ -77,12 +77,12 @@ def create_user(app_id, open_id):
     wechat_info = UserWechatInfo(user=user, app_id=app_id, open_id=open_id)
     wechat_info.save()
     result = {
-        'id': user.id, 
-        'avatar': user.avatar, 
-        'avatar_thumb': user.avatar_thumb, 
-        'nickname': user.nickname,
-        'name': user.name,
-        'sex': user.sex
+        'id': user.id,
+        'avatar': DEFAULT_AVATAR,
+        'avatar_thumb': DEFAULT_AVATAR,
+        'nickname': user_name,
+        'name': user_name,
+        'sex': 1
     }
     return result
 
