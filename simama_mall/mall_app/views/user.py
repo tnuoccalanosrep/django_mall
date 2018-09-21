@@ -57,7 +57,10 @@ def sync(request, **kwargs):
         update_user(user, user_info)
         union_id = user_info['unionId'] if user_info.__contains__('unionId') else None
         update_user_wechat_info(user_info['openId'], app_id, union_id)
-    return JsonResponse(DictResult.Success.value)
+        result = DictResult.Success.value
+        result['data'] = {'union_id': union_id}
+        return JsonResponse(result)
+    return JsonResponse(DictResult.Error.value)
 
 
 ##############----------------private method------------------################
