@@ -28,5 +28,6 @@ def authentication(func):
             d = jwt.decode(token)
             if d is not None:
                 kwargs['user_id'] = d['user_id']
+                kwargs['session_key'] = d['session_key']
         return func(request, *args, **kwargs)
     return inner

@@ -3,13 +3,15 @@ from .user import User
 
 class UserWechatInfoManager(models.Manager):
     def find_wechat_user(self, app_id, open_id):
-        return super().filter(open_id=open_id, app_id=app_id).values('user_id', 'union_id').first()
+        return super().filter(open_id=open_id, app_id=app_id)\
+                      .values('user_id', 'union_id', 'authorized').first()
 
 class UserWechatInfo(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='用户id')
     union_id = models.CharField(max_length=50, verbose_name='用户相关的unionId', null=True)
     app_id = models.CharField(max_length=50, verbose_name='应用的appId')
     open_id = models.CharField(max_length=50, verbose_name='对应的openId')
+    authorized = models.BooleanField(verbose_name="是否已经授权", default=False)
     objects = UserWechatInfoManager()
     class Meta:
         verbose_name = '用户微信信息'

@@ -2,7 +2,7 @@ from django.db import models
 from mall_app.utils.qiniu_storage import QiniuStorage
 from . import base
 
-class Banner(models.Model, base.BaseModel):
+class Banner(models.Model):
     name = models.CharField(max_length=50, verbose_name='图片名称', blank=True)
     link = models.CharField(max_length=255, verbose_name='跳转地址', blank=True)
     img = models.ImageField(max_length=255, verbose_name='图片地址', storage=QiniuStorage())

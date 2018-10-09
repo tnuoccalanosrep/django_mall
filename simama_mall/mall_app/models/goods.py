@@ -8,13 +8,14 @@ class GoodsManager(models.Manager):
     def page_simple_list(self, page_num, page_size, **kwargs):
         offset = (page_num - 1) * page_size
         end = page_num * page_size
-        result = super().filter(enabled=True).order_by('-create_time')\
-                        .values('id', 'summary', 'name', 'img', 'origin_price', 'price')
-        if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id'] != None:
+        result = super().filter(enabled=True)\
+                      .order_by('-create_time')\
+                      .values('id', 'summary', 'name', 'img', 'origin_price', 'price')
+        if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id']:
             result = result.filter(goods_type_id=kwargs['goods_type_id'])
         return [d for d in result[offset : end]]
 
-class Goods(models.Model, base.BaseModel):
+class Goods(models.Model):
     goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型',
                                    on_delete=models.SET_NULL, null=True, blank=True)
     code = models.CharField(max_length=50, verbose_name='商品编码')
