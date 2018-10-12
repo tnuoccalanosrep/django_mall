@@ -6,7 +6,18 @@ from .goods_spec import GoodsSpec
 class OrderDetail(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, verbose_name='订单Id')
     goods = models.ForeignKey(Goods, on_delete=models.DO_NOTHING, verbose_name='商品id')
-    goods_spec = models.ForeignKey(GoodsSpec, on_delete=models.DO_NOTHING, verbose_name='商品属性', null=True, blank=True)
+    goods_name = models.CharField(max_length=100, verbose_name='商品名称', blank=True)
+    goods_summary = models.CharField(max_length=100, verbose_name='商品简介', blank=True)
+    goods_img = models.CharField(verbose_name='原图', max_length=200, blank=True, default='')
+    goods_imgs = models.TextField(verbose_name='商品多角度图片', blank=True, default='')
+    goods_content = models.TextField(verbose_name='商品详情', blank=True, default='')
+    goods_spec = models.ForeignKey(GoodsSpec, on_delete=models.DO_NOTHING, verbose_name='商品属性',
+                                   null=True, blank=True)
+    goods_spec_name = models.CharField(verbose_name='规格名称', max_length=200, blank=True)
+    goods_origin_price = models.DecimalField(verbose_name='商品原价', max_digits=10, decimal_places=2,
+                                             default=0, blank=True, null=True)
+    goods_price = models.DecimalField(verbose_name='商品现价', max_digits=10, decimal_places=2, 
+                                      default=0, blank=True, null=True)
     amount = models.PositiveIntegerField(verbose_name='商品数量')
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='单价')
     total_price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='总价')
