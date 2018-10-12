@@ -5,6 +5,11 @@ from .goods_type import GoodsType
 from mall_app.utils.qiniu_storage import QiniuStorage
 
 class GoodsManager(models.Manager):
+    """
+    page_num: 页数
+    page_size: 页面数据大小
+    获取商品列表数据
+    """
     def page_simple_list(self, page_num, page_size, **kwargs):
         offset = (page_num - 1) * page_size
         end = page_num * page_size
