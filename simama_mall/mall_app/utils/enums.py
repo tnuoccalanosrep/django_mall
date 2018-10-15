@@ -7,6 +7,7 @@ class RetCode(Enum):
     NoMore = 2
     TokenError = 0
     RequireAppId = 3
+    ParamError = 4
 
 @unique
 class DictResult(Enum):
@@ -33,5 +34,10 @@ class DictResult(Enum):
     RequireAppId = {
         "code": RetCode.RequireAppId.value,
         "message": "header缺少appId",
+        "data": None
+    }
+    ParamError = {
+        "code": RetCode.ParamError.value,
+        "message": "参数有误",
         "data": None
     }

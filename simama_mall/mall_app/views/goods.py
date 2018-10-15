@@ -5,7 +5,6 @@ from mall_app.models.goods import Goods
 from mall_app.models.goods_type import GoodsType
 from mall_app.utils.decorators import json_page_params
 from mall_app.utils.enums import DictResult
-import json
 
 @require_POST
 @csrf_exempt

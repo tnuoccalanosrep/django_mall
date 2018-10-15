@@ -7,7 +7,7 @@ from .jwt_helper import JWTHelper
 def json_page_params(func):
     @wraps(func)
     def inner(request, *args, **kwargs):
-        if request.body != b'':
+        if request.body:
             body = json.loads(request.body)
             if body.__contains__('page_num') is False or int(body['page_num']) < 1:
                 body['page_num'] = 1
