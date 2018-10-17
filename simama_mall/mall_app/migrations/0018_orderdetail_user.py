@@ -14,7 +14,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='orderdetail',
             name='user',
-            field=models.ForeignKey(default='', on_delete=django.db.models.deletion.DO_NOTHING, to='mall_app.User', verbose_name='用户id'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, to='mall_app.User', verbose_name='用户id'),
             preserve_default=False,
         ),
     ]
