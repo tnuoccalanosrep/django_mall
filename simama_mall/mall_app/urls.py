@@ -8,4 +8,6 @@ urlpatterns = [
     path('goods/type', views.goods.goods_type),
     path('user/login/<str:code>', views.user.login),
     path('user/sync', views.user.sync),
+
+    path('order/create', views.order.order_create),
 ]
