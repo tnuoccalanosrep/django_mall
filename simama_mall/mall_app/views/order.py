@@ -5,6 +5,7 @@ from mall_app.models.goods import Goods
 from mall_app.models.goods_spec import GoodsSpec
 from mall_app.models.order import Order
 from mall_app.models.order_detail import OrderDetail
+from mall_app.models.user import User
 from mall_app.utils.enums import DictResult
 import json
 
@@ -23,15 +24,24 @@ def order_create(request):
     """
     if not request.body:
         return JsonResponse(DictResult.ParamError.value)
-    order_details = []
-    cart_list = json.loads(request.body)
+    params = json.loads(request.body)
+    user = User.objects.get(pk=params.user_id)
+    if not user:
+        return JsonResponse(DictResult.ParamError.value)
+    cart_list = params.cart_list
     total_price = 0
+    order_details = []
     for item in cart_list:
         order_detail = init_order_detail(item)
         if not order_detail:
             return JsonResponse(DictResult.ParamError.value)
         total_price += order_detail.payable
         order_details.append(order_detail)
+    order = Order(user=user, order_no=create_order_no(), price=total_price)
+    order.save()
+    for item in order_details:
+        item.order = order
+        item.save()
     
 
 def init_order_detail(item):
@@ -54,3 +64,8 @@ def init_order_detail(item):
         order_detail.total_price = order_detail.price * item.buy_num # 商品总价
         order_detail.payable = order_detail.price * item.buy_num # 应付金额
     return order_detail
+
+def create_order_no():
+    import time
+    now = time.time()
+    return time.strftime('100%Y%m%d%H%M%S', time.localtime(now)) + str(now).split('.')[1]
