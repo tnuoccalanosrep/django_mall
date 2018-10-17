@@ -38,11 +38,13 @@ def order_create(request):
         total_price += order_detail.payable
         order_details.append(order_detail)
     order = Order(user=user, order_no=create_order_no(), price=total_price)
-    order.save()
-    for item in order_details:
-        item.order = order
-        item.save()
-    
+    try:
+        order.save()
+        for item in order_details:
+            item.order = order
+            item.save()
+    except Exception as e:
+        return JsonResponse(DictResult.Error.value)
 
 def init_order_detail(item):
     goods = Goods.objects.get(pk=item.goods_id)

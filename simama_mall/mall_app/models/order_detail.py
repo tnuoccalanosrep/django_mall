@@ -1,11 +1,13 @@
 from django.db import models
 from .order import Order
 from .goods import Goods
+from .user import User
 from .goods_spec import GoodsSpec
 
 class OrderDetail(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, verbose_name='订单Id')
     goods = models.ForeignKey(Goods, on_delete=models.DO_NOTHING, verbose_name='商品id')
+    user = models.ForeignKey(User, on_delete=models.DO_NOTHING, verbose_name='用户id')
     goods_name = models.CharField(max_length=100, verbose_name='商品名称', blank=True)
     goods_summary = models.CharField(max_length=100, verbose_name='商品简介', blank=True)
     goods_img = models.CharField(verbose_name='原图', max_length=200, blank=True, default='')
