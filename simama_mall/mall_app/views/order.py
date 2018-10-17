@@ -1,3 +1,4 @@
+import json
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
@@ -7,8 +8,6 @@ from mall_app.models.order import Order
 from mall_app.models.order_detail import OrderDetail
 from mall_app.models.user import User
 from mall_app.utils.enums import DictResult
-import json
-
 
 @require_POST
 @csrf_exempt
@@ -35,16 +34,20 @@ def order_create(request):
         order_detail = init_order_detail(item)
         if not order_detail:
             return JsonResponse(DictResult.ParamError.value)
+        order_detail.user = user
         total_price += order_detail.payable
         order_details.append(order_detail)
     order = Order(user=user, order_no=create_order_no(), price=total_price)
-    try:
-        order.save()
-        for item in order_details:
-            item.order = order
-            item.save()
-    except Exception as e:
-        return JsonResponse(DictResult.Error.value)
+    order.save()
+    for item in order_details:
+        item.order = order
+        item.save()
+    result = DictResult.Success.value
+    result['data'] = {
+        'order': order
+    }
+    return JsonResponse(result)
+        
 
 def init_order_detail(item):
     goods = Goods.objects.get(pk=item.goods_id)
