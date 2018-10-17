@@ -47,7 +47,6 @@ def order_create(request):
         'order': order
     }
     return JsonResponse(result)
-        
 
 def init_order_detail(item):
     goods = Goods.objects.get(pk=item.goods_id)
