@@ -24,10 +24,10 @@ def order_create(request):
     if not request.body:
         return JsonResponse(DictResult.ParamError.value)
     params = json.loads(request.body)
-    user = User.objects.get(pk=params.user_id)
+    user = User.objects.get(pk=params['user_id'])
     if not user:
         return JsonResponse(DictResult.ParamError.value)
-    cart_list = params.cart_list
+    cart_list = params['cart_list']
     total_price = 0
     order_details = []
     for item in cart_list:
