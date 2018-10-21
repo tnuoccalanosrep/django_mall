@@ -7,7 +7,8 @@ class RetCode(Enum):
     NoMore = 2
     TokenError = 0
     RequireAppId = 3
-    ParamError = 4
+    ParamError = 4,
+    NotExist = 5
 
 @unique
 class DictResult(Enum):
@@ -39,5 +40,10 @@ class DictResult(Enum):
     ParamError = {
         "code": RetCode.ParamError.value,
         "message": "参数有误",
+        "data": None
+    }
+    NotExists = {
+        "code": RetCode.NotExist.value,
+        "message": "数据不存在",
         "data": None
     }
