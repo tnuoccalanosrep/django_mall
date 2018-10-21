@@ -19,7 +19,7 @@ def json_page_params(func):
         return func(request, *args, **kwargs)
     return inner
 
-def authentication(func):
+def auth(func):
     @wraps(func)
     def inner(request, *args, **kwargs):
         token = request.META.get('HTTP_AUTH')

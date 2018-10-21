@@ -9,7 +9,8 @@ class AddressManager(models.Manager):
     def find_paged(self, page_num, page_size, **kwargs):
         offset = (page_num - 1) * page_size
         end = page_num * page_size
-        result = super().order_by('-create_time')\
+        result = super().filter(user_id=kwargs['user_id'])\
+                        .order_by('-create_time')\
                         .values('id', 'receiver_name', 'mobile', 'province', 'city', 'district', 'detail', 'is_default')
         return [d for d in result[offset : end]]
 

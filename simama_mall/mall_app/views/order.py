@@ -8,9 +8,11 @@ from mall_app.models.order import Order
 from mall_app.models.order_detail import OrderDetail
 from mall_app.models.user import User
 from mall_app.utils.enums import DictResult
+from mall_app.utils.decorators import json_page_params, auth
 
 @require_POST
 @csrf_exempt
+@auth
 def order_create(request):
     """
     cart_list: [...item]

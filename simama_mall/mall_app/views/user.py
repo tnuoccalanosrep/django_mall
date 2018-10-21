@@ -2,7 +2,7 @@ import json
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import csrf_exempt
-from mall_app.utils.decorators import authentication
+from mall_app.utils.decorators import auth
 from mall_app.models.user import User
 from mall_app.models.user_wechat_info import UserWechatInfo
 from mall_app.utils.enums import DictResult
@@ -41,7 +41,7 @@ def login(request, code):
 
 @require_POST
 @csrf_exempt
-@authentication
+@auth
 def sync(request, **kwargs):
     # request.body = {'iv', 'encrypted_data'}
     if not request.body:

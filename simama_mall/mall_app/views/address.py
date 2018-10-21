@@ -5,11 +5,12 @@ from django.views.decorators.csrf import csrf_exempt
 from mall_app.models.address import Address
 from mall_app.models.user import User
 from mall_app.utils.enums import DictResult
-from mall_app.utils.decorators import json_page_params
+from mall_app.utils.decorators import json_page_params, auth
 
 @require_POST
 @csrf_exempt
-def add(request):
+@auth
+def add(request, **kwargs):
     """
     user_id : 用户id
     receiver_name : 收货人
@@ -22,7 +23,7 @@ def add(request):
     if not request.body:
         return JsonResponse(DictResult.ParamError.value)
     params = json.loads(request.body)
-    user = User.objects.get(pk=params['user_id'])
+    user = User.objects.get(pk=kwargs['user_id'])
     if not user:
         return JsonResponse(DictResult.ParamError.value)
     if params.__contains__('region'):
@@ -36,10 +37,16 @@ def add(request):
 
 @require_GET
 @csrf_exempt
-def delete(request, id):
+@auth
+def delete(request, id, **kwargs):
+    """
+    通过id删除地址
+    """
     address = Address.objects.get(pk=id)
     if not address:
         return JsonResponse(DictResult.NotExist.value)
+    if address.user.id != kwargs['user_id']:
+        return JsonResponse(DictResult.AuthError.value)
     result = address.delete()
     DictResult.Success.value['data'] = None
     DictResult.Error.value['data'] = None
@@ -48,7 +55,11 @@ def delete(request, id):
 @require_POST
 @json_page_params
 @csrf_exempt
+@auth
 def list(request, page_num, page_size, **kwargs):
+    """
+    分页查找地址信息
+    """
     total = Address.objects.count()
     result = DictResult.NoMore.value
     if total > 0:
@@ -65,9 +76,15 @@ def list(request, page_num, page_size, **kwargs):
 @require_GET
 @json_page_params
 @csrf_exempt
-def detail(request, id):
+@auth
+def detail(request, id, **kwargs):
+    """
+    查找地址详情
+    """
     address = Address.objects.values().get(pk=id)
     if not address:
         return JsonResponse(DictResult.NotExist.value)
+    if address.user.id != kwargs['user_id']:
+        return JsonResponse(DictResult.AuthError.value)
     DictResult.Success.value['data'] = address
     return JsonResponse(DictResult.Success.value)

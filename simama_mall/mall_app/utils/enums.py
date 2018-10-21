@@ -8,7 +8,8 @@ class RetCode(Enum):
     TokenError = 0
     RequireAppId = 3
     ParamError = 4,
-    NotExist = 5
+    NotExist = 5,
+    AuthError = 6,
 
 @unique
 class DictResult(Enum):
@@ -42,8 +43,13 @@ class DictResult(Enum):
         "message": "参数有误",
         "data": None
     }
-    NotExists = {
+    NotExist = {
         "code": RetCode.NotExist.value,
         "message": "数据不存在",
+        "data": None
+    }
+    AuthError = {
+        "code": RetCode.AuthError.value,
+        "message": "没有权限进行此操作",
         "data": None
     }
