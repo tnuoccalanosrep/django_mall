@@ -9,11 +9,13 @@ def json_page_params(func):
     def inner(request, *args, **kwargs):
         if request.body:
             body = json.loads(request.body)
-            if body.__contains__('page_num') is False or int(body['page_num']) < 1:
+            if not body.__contains__('page_num') or int(body['page_num']) < 1:
                 body['page_num'] = 1
-            if body.__contains__('page_size') is False or int(body['page_size']) < 1:
+            if not body.__contains__('page_size') or int(body['page_size']) < 1:
                 body['page_size'] = 3
             kwargs = body
+        else:
+            return JsonResponse(DictResult.Error.value)
         return func(request, *args, **kwargs)
     return inner
 
