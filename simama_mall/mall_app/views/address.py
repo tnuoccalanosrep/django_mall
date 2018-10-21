@@ -88,3 +88,16 @@ def detail(request, id, **kwargs):
         return JsonResponse(DictResult.AuthError.value)
     DictResult.Success.value['data'] = address
     return JsonResponse(DictResult.Success.value)
+
+@require_GET
+@csrf_exempt
+@auth
+def default(request, **kwargs):
+    """
+    查找默认地址
+    """
+    address = Address.objects.values().get(user_id=kwargs['user_id'], is_default=True)
+    if address:
+        DictResult.Success.value['data'] = address
+        return JsonResponse(DictResult.Success.value)
+    return JsonResponse(DictResult.NoMore.value)
