@@ -14,9 +14,9 @@ urlpatterns = [
     path('order/create', views.order.order_create),
     ## 地址相关
     path('address/default', views.address.default),
-    path('address/add', views.address.add),
+    path('address/save', views.address.save),
     path('address/<int:id>', views.address.detail),
     path('address/delete/<int:id>', views.address.delete),
     path('address/list', views.address.list),
-    
+    path('address/detail/<int:id>', views.address.detail),
 ]
