@@ -1,5 +1,18 @@
 from django.db import models
 from .user import User
+class AddressManager(models.Manager):
+    """
+    page_num: 页数
+    page_size: 页面数据大小
+    获取商品列表数据
+    """
+    def find_paged(self, page_num, page_size, **kwargs):
+        offset = (page_num - 1) * page_size
+        end = page_num * page_size
+        result = super().filter(user_id=kwargs['user_id'])\
+                        .order_by('-create_time')\
+                        .values('id', 'receiver_name', 'mobile', 'province', 'city', 'district', 'detail', 'is_default')
+        return [d for d in result[offset : end]]
 
 class Address(models.Model):
     user = models.ForeignKey(User, verbose_name='用户Id', on_delete=models.CASCADE)
@@ -12,6 +25,7 @@ class Address(models.Model):
     is_default = models.BooleanField(verbose_name='是否默认地址', default=False)
     create_time = models.DateTimeField(verbose_name='创建时间', auto_now_add=True)
     update_time = models.DateTimeField(verbose_name='更新时间', auto_now=True)
+    objects = AddressManager()
     class Meta:
         verbose_name = '收货地址'
         verbose_name_plural = '收货地址管理'

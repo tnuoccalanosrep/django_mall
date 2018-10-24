@@ -8,9 +8,11 @@ from mall_app.models.order import Order
 from mall_app.models.order_detail import OrderDetail
 from mall_app.models.user import User
 from mall_app.utils.enums import DictResult
+from mall_app.utils.decorators import json_page_params, auth
 
 @require_POST
 @csrf_exempt
+@auth
 def order_create(request):
     """
     cart_list: [...item]
@@ -24,10 +26,10 @@ def order_create(request):
     if not request.body:
         return JsonResponse(DictResult.ParamError.value)
     params = json.loads(request.body)
-    user = User.objects.get(pk=params.user_id)
+    user = User.objects.get(pk=params['user_id'])
     if not user:
         return JsonResponse(DictResult.ParamError.value)
-    cart_list = params.cart_list
+    cart_list = params['cart_list']
     total_price = 0
     order_details = []
     for item in cart_list:
