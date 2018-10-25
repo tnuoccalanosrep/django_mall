@@ -26,7 +26,7 @@ def order_create(request):
     if not request.body:
         return JsonResponse(DictResult.ParamError.value)
     params = json.loads(request.body)
-    user = User.objects.get(pk=params['user_id'])
+    user = User.objects.filter(pk=params['user_id']).first()
     if not user:
         return JsonResponse(DictResult.ParamError.value)
     cart_list = params['cart_list']
@@ -51,7 +51,7 @@ def order_create(request):
     return JsonResponse(result)
 
 def init_order_detail(item):
-    goods = Goods.objects.get(pk=item.goods_id)
+    goods = Goods.objects.filter(pk=item.goods_id).first()
     if not goods:
         return None
     order_detail = OrderDetail(goods=goods, goods_name=goods.name,
@@ -62,7 +62,7 @@ def init_order_detail(item):
                                total_price=goods.price * item.buy_num,
                                payable=goods.price * item.buy_num)
     if item.goods_spec_id:
-        goods_spec = GoodsSpec.objects.get(pk=item.goods_spec_id)
+        goods_spec = GoodsSpec.objects.filter(pk=item.goods_spec_id).first()
         if not goods_spec:
             return None
         order_detail.goods_spec = goods_spec
