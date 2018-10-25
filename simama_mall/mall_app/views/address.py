@@ -10,7 +10,7 @@ from mall_app.utils.decorators import json_page_params, auth
 @require_POST
 @csrf_exempt
 @auth
-def add(request, **kwargs):
+def save(request, **kwargs):
     """
     user_id : 用户id
     receiver_name : 收货人
@@ -23,16 +23,18 @@ def add(request, **kwargs):
     if not request.body:
         return JsonResponse(DictResult.ParamError.value)
     params = json.loads(request.body)
-    user = User.objects.get(pk=kwargs['user_id'])
+    user = User.objects.filter(pk=kwargs['user_id']).first()
     if not user:
         return JsonResponse(DictResult.ParamError.value)
     if params.__contains__('region'):
         del params['region']
     address = Address(**params)
     address.user = user
+    if address.is_default:
+        Address.objects.reset_default_address(kwargs['user_id'])
     address.save()
     result = DictResult.Success.value
-    result['data'] = Address.objects.values().get(pk=address.id)
+    result['data'] = Address.objects.values().filter(pk=address.id).first()
     return JsonResponse(result)
 
 @require_GET
@@ -42,7 +44,7 @@ def delete(request, id, **kwargs):
     """
     通过id删除地址
     """
-    address = Address.objects.get(pk=id)
+    address = Address.objects.filter(pk=id).first()
     if not address:
         return JsonResponse(DictResult.NotExist.value)
     if address.user.id != kwargs['user_id']:
@@ -50,7 +52,7 @@ def delete(request, id, **kwargs):
     result = address.delete()
     DictResult.Success.value['data'] = None
     DictResult.Error.value['data'] = None
-    return JsonResponse(DictResult.Success.value) if result > 0 else JsonResponse(DictResult.Error.value)
+    return JsonResponse(DictResult.Success.value) if result[0] > 0 else JsonResponse(DictResult.Error.value)
 
 @require_POST
 @json_page_params
@@ -74,17 +76,16 @@ def list(request, page_num, page_size, **kwargs):
     return JsonResponse(result)
 
 @require_GET
-@json_page_params
 @csrf_exempt
 @auth
 def detail(request, id, **kwargs):
     """
     查找地址详情
     """
-    address = Address.objects.values().get(pk=id)
+    address = Address.objects.values().filter(pk=id).first()
     if not address:
         return JsonResponse(DictResult.NotExist.value)
-    if address.user.id != kwargs['user_id']:
+    if address['user_id'] != kwargs['user_id']:
         return JsonResponse(DictResult.AuthError.value)
     DictResult.Success.value['data'] = address
     return JsonResponse(DictResult.Success.value)
@@ -96,7 +97,9 @@ def default(request, **kwargs):
     """
     查找默认地址
     """
-    address = Address.objects.values().get(user_id=kwargs['user_id'], is_default=True)
+    address = Address.objects.values().filter(user_id=kwargs['user_id'], is_default=True).first()
+    if not address:
+        address = Address.objects.values().filter(user_id=kwargs['user_id']).order_by('-create_time').first()
     if address:
         DictResult.Success.value['data'] = address
         return JsonResponse(DictResult.Success.value)

@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, connection
 from .user import User
 class AddressManager(models.Manager):
     """
@@ -13,6 +13,10 @@ class AddressManager(models.Manager):
                         .order_by('-create_time')\
                         .values('id', 'receiver_name', 'mobile', 'province', 'city', 'district', 'detail', 'is_default')
         return [d for d in result[offset : end]]
+    
+    def reset_default_address(self, user_id):
+        with connection.cursor() as cursor:
+            cursor.execute('update address set is_default = 0 where user_id = {}'.format(user_id))
 
 class Address(models.Model):
     user = models.ForeignKey(User, verbose_name='用户Id', on_delete=models.CASCADE)

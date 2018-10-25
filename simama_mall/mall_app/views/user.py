@@ -53,7 +53,7 @@ def sync(request, **kwargs):
     if app_id is None:
         return JsonResponse(DictResult.RequireAppId.value)
     user_info = get_wechat_user_info(data, app_id, kwargs['session_key'])
-    user = User.objects.get(pk=kwargs['user_id'])
+    user = User.objects.filter(pk=kwargs['user_id']).first()
     if user:
         update_user(user, user_info)
         union_id = user_info['unionId'] if user_info.__contains__('unionId') else None
