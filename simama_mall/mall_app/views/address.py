@@ -74,7 +74,6 @@ def list(request, page_num, page_size, **kwargs):
     return JsonResponse(result)
 
 @require_GET
-@json_page_params
 @csrf_exempt
 @auth
 def detail(request, id, **kwargs):
@@ -84,7 +83,7 @@ def detail(request, id, **kwargs):
     address = Address.objects.values().get(pk=id)
     if not address:
         return JsonResponse(DictResult.NotExist.value)
-    if address.user.id != kwargs['user_id']:
+    if address['user_id'] != kwargs['user_id']:
         return JsonResponse(DictResult.AuthError.value)
     DictResult.Success.value['data'] = address
     return JsonResponse(DictResult.Success.value)
