@@ -19,4 +19,5 @@ urlpatterns = [
     path('address/delete/<int:id>', views.address.delete),
     path('address/list', views.address.list),
     path('address/detail/<int:id>', views.address.detail),
+    path('address/default/set/<int:id>', views.address.set_default),
 ]

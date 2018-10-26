@@ -30,11 +30,16 @@ def save(request, **kwargs):
         del params['region']
     address = Address(**params)
     address.user = user
+    if params['id']:
+        t = Address.objects.filter(pk=params['id']).firts()
+        if not t:
+            return JsonResponse(DictResult.ParamError.value)
+        address.create_time = t.create_time
     if address.is_default:
         Address.objects.reset_default_address(kwargs['user_id'])
     address.save()
     result = DictResult.Success.value
-    result['data'] = Address.objects.values().filter(pk=address.id).first()
+    result['data'] = None
     return JsonResponse(result)
 
 @require_GET
@@ -99,8 +104,25 @@ def default(request, **kwargs):
     """
     address = Address.objects.values().filter(user_id=kwargs['user_id'], is_default=True).first()
     if not address:
-        address = Address.objects.values().filter(user_id=kwargs['user_id']).order_by('-create_time').first()
+        address = Address.objects.values().filter(user_id=kwargs['user_id'])\
+                                          .order_by('-create_time').first()
     if address:
         DictResult.Success.value['data'] = address
         return JsonResponse(DictResult.Success.value)
     return JsonResponse(DictResult.NoMore.value)
+
+@require_GET
+@csrf_exempt
+@auth
+def set_default(request, id, **kwargs):
+    """
+    设置默认地址
+    """
+    address = Address.objects.values().filter(user_id=kwargs['user_id'], id=id).first()
+    if not address:
+        return JsonResponse(DictResult.NotExist.value)
+    Address.objects.reset_default_address(kwargs['user_id'])
+    address.set_default = True
+    address.save()
+    DictResult.Success.value['data'] = None
+    return JsonResponse(DictResult.Success.value)
