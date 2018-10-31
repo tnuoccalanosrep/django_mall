@@ -67,7 +67,7 @@ def init_order_detail(item):
                                amount=item['buy_num'], price=goods.price,
                                total_price=goods.price * item['buy_num'],
                                payable=goods.price * item['buy_num'], status=0)
-    if item['goods_spec_id']:
+    if item.__contains__('goods_spec_id'):
         goods_spec = GoodsSpec.objects.filter(pk=item['goods_spec_id']).first()
         if not goods_spec:
             return None
