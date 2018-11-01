@@ -81,3 +81,32 @@ def create_order_no():
     import time
     now = time.time()
     return time.strftime('100%Y%m%d%H%M%S', time.localtime(now)) + str(now).split('.')[1]
+
+@require_POST
+@csrf_exempt
+@json_page_params
+@auth
+def list(request, page_num, page_size, **kwargs):
+    user = User.objects.filter(pk=kwargs['user_id']).first()
+    if not user:
+        return JsonResponse(DictResult.AuthError.value)
+    if not kwargs.__contains__('status'):
+        return JsonResponse(DictResult.ParamError.value)
+    total = Order.objects.find_total(**kwargs)
+    if total == 0 or not total:
+        return JsonResponse(DictResult.NoMore.value)
+    orders = Order.objects.find_paged(page_num, page_size, **kwargs)
+    if not orders:
+        return JsonResponse(DictResult.NoMore.value)
+    for order in orders:
+        details = OrderDetail.objects.find_by_order_id(order['id'])
+        amount = 0
+        for detail in details:
+            amount += detail['amount']
+        order['amount'] = amount
+        order['details'] = details
+    DictResult.Success.value['data'] = {
+        'list': orders,
+        'total': total
+    }
+    return JsonResponse(DictResult.Success.value)
