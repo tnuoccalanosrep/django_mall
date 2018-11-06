@@ -129,7 +129,7 @@ def detail(request, id, **kwargs):
         },
         "order_no",
         "order_id",
-        "details": {
+        "details": [{
             "id",
             "goods_id",
             "goods_name",
@@ -140,7 +140,7 @@ def detail(request, id, **kwargs):
             "payable",
             "paid",
             "status",
-        },
+        }],
         "price",
         "payable",
         "paid",
