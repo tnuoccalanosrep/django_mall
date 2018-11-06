@@ -16,7 +16,7 @@ class OrderManager(models.Manager):
                         .values('id','user_id', 'address_id', 'order_no', 'status', 'price', 'create_time')
         status = int(kwargs['status'])
         if status >= 0:
-            result = result.filter(stauts=status)
+            result = result.filter(status=status)
         return [d for d in result[offset : end]]
     
     def find_total(self, **kwargs):
