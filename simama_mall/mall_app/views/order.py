@@ -1,6 +1,6 @@
 import json
 from django.http import JsonResponse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_GET
 from django.views.decorators.csrf import csrf_exempt
 
 from mall_app.models.goods import Goods
@@ -110,3 +110,40 @@ def list(request, page_num, page_size, **kwargs):
         'total': total
     }
     return JsonResponse(DictResult.Success.value)
+
+@require_GET
+@csrf_exempt
+@auth
+def detail(request, id, **kwargs):
+    """
+    获取订单详情
+    return:
+    {
+        "address": {
+            "receiver_name",
+            "mobile",
+            "province",
+            "city",
+            "district",
+            "detail"
+        },
+        "order_no",
+        "order_id",
+        "details": {
+            "id",
+            "goods_id",
+            "goods_name",
+            "goods_summary",
+            "goods_img",
+            "amount",
+            "total_price",
+            "payable",
+            "paid",
+            "status",
+        },
+        "price",
+        "payable",
+        "paid",
+    }
+    """
+    pass
