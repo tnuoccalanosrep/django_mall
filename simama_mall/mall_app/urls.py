@@ -13,6 +13,7 @@ urlpatterns = [
     ## 订单相关
     path('order/create', views.order.order_create),
     path('order/list', views.order.list),
+    path('order/detail/<int:id>', views.order.detail),
     ## 地址相关
     path('address/default', views.address.default),
     path('address/save', views.address.save),
