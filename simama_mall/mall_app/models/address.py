@@ -1,22 +1,35 @@
 from django.db import models, connection
 from .user import User
 class AddressManager(models.Manager):
-    """
-    page_num: 页数
-    page_size: 页面数据大小
-    获取商品列表数据
-    """
     def find_paged(self, page_num, page_size, **kwargs):
+        """
+        page_num: 页数
+        page_size: 页面数据大小
+        获取商品列表数据
+        """
         offset = (page_num - 1) * page_size
         end = page_num * page_size
         result = super().filter(user_id=kwargs['user_id'])\
                         .order_by('-create_time')\
-                        .values('id', 'receiver_name', 'mobile', 'province', 'city', 'district', 'detail', 'is_default')
+                        .values('id', 'receiver_name', 'mobile', 'province',
+                                'city', 'district', 'detail', 'is_default')
         return [d for d in result[offset : end]]
-    
+
     def reset_default_address(self, user_id):
+        """
+        重置默认地址
+        """
         with connection.cursor() as cursor:
             cursor.execute('update address set is_default = 0 where user_id = {}'.format(user_id))
+
+    def find_by_id(self, address_id):
+        """
+        根据id获取地址
+        """
+        return super().filter(pk=address_id)\
+                      .values('receiver_name', 'mobile',
+                              'province', 'city', 'district', 'detail')\
+                      .first()
 
 class Address(models.Model):
     user = models.ForeignKey(User, verbose_name='用户Id', on_delete=models.CASCADE)
