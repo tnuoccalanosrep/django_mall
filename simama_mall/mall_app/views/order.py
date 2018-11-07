@@ -34,19 +34,22 @@ def order_create(request, **kwargs):
     params = json.loads(request.body)
     cart_list = params['cart_list']
     total_price = 0
+    payable = 0
     order_details = []
     for item in cart_list:
         order_detail = init_order_detail(item)
         if not order_detail:
             return JsonResponse(DictResult.ParamError.value)
         order_detail.user = user
-        total_price += order_detail.payable
+        total_price += order_detail.total_price
+        payable += order_detail.payable
         order_details.append(order_detail)
     address = Address.objects.filter(pk=params['address_id']).first()
     if not address:
         return JsonResponse(DictResult.ParamError.value)
     order = Order(user=user, order_no=create_order_no(),
-                  address=address, price=total_price, status=0)
+                  address=address, price=total_price, payable=payable, 
+                  status=0)
     # 订单运费暂时设置为0
     order.carriage = 0
     order.save()
