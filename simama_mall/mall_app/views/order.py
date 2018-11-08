@@ -48,10 +48,11 @@ def order_create(request, **kwargs):
     if not address:
         return JsonResponse(DictResult.ParamError.value)
     order = Order(user=user, order_no=create_order_no(),
-                  address=address, price=total_price, payable=payable, 
-                  status=0)
+                  address=address, price=total_price, status=0)
     # 订单运费暂时设置为0
     order.carriage = 0
+    # 应付金额 = price + carriage
+    order.payable = order.price + order.carriage
     order.save()
     for item in order_details:
         item.order = order
@@ -161,7 +162,7 @@ def detail(request, id, **kwargs):
     }
     """
     order = Order.objects.values('id', 'order_no', 'user_id', 'address_id', 'price',
-                                 'payable', 'paid', 'create_time', 'update_time')\
+                                 'payable', 'paid', 'carriage', 'create_time', 'update_time')\
                          .filter(pk=id)\
                          .first()
     if not order:
