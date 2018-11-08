@@ -60,6 +60,9 @@ def order_create(request, **kwargs):
     return JsonResponse(DictResult.Success.value)
 
 def init_order_detail(item):
+    """
+    构建订单详情
+    """
     goods = Goods.objects.filter(pk=item['goods_id']).first()
     if not goods:
         return None
@@ -76,11 +79,15 @@ def init_order_detail(item):
             return None
         order_detail.goods_spec = goods_spec
         order_detail.price = goods_spec.price ## 商品单价用goods_spec.price
+        order_detail.goods_spec_name = goods_spec.name
         order_detail.total_price = order_detail.price * item['buy_num'] # 商品总价
         order_detail.payable = order_detail.price * item['buy_num'] # 应付金额
     return order_detail
 
 def create_order_no():
+    """
+    创建订单号
+    """
     import time
     now = time.time()
     return time.strftime('100%Y%m%d%H%M%S', time.localtime(now)) + str(now).split('.')[1]
@@ -130,8 +137,6 @@ def detail(request, id, **kwargs):
             "district",
             "detail"
         },
-        "order_no",
-        "order_id",
         "details": [{
             "id",
             "goods_id",
@@ -144,9 +149,31 @@ def detail(request, id, **kwargs):
             "paid",
             "status",
         }],
-        "price",
-        "payable",
-        "paid",
+        "order": {
+            "order_no",
+            "id",
+            "price",
+            "payable",
+            "paid",
+            "create_time",
+            "update_time"
+        }
     }
     """
-    pass
+    order = Order.objects.values('id', 'order_no', 'user_id', 'address_id', 'price',
+                                 'payable', 'paid', 'create_time', 'update_time')\
+                         .filter(pk=id)\
+                         .first()
+    if not order:
+        return JsonResponse(DictResult.ParamError.value)
+    if order['user_id'] != kwargs['user_id']:
+        return JsonResponse(DictResult.AuthError.value)
+    result = {
+        'order': order
+    }
+    address = Address.objects.find_by_id(order['address_id'])
+    result['address'] = address
+    details = OrderDetail.objects.find_by_order_id(order['id'])
+    result['details'] = details
+    DictResult.Success.value['data'] = result
+    return JsonResponse(DictResult.Success.value)

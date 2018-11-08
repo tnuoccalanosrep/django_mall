@@ -7,9 +7,13 @@ from .goods_spec import GoodsSpec
 
 class OrderDetailManager(models.Manager):
     def find_by_order_id(self, order_id):
-        result = super().filter(order_id=order_id).values('id', 'order_id', 'goods_id', 'goods_name', 'goods_summary',\
-                                                        'goods_img', 'amount', 'total_price', 'status')
+        """
+        查找订单详情(基础数据)
+        """
+        result = super().filter(order_id=order_id).values('id', 'order_id', 'goods_id', 'goods_name', 'goods_summary',
+                                                          'goods_spec_name', 'goods_img', 'amount', 'total_price', 'status')
         return [d for d in result]
+
 
 class OrderDetail(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, verbose_name='订单Id')
@@ -25,7 +29,7 @@ class OrderDetail(models.Model):
     goods_spec_name = models.CharField(verbose_name='规格名称', max_length=200, blank=True)
     goods_origin_price = models.DecimalField(verbose_name='商品原价', max_digits=10, decimal_places=2,
                                              default=0, blank=True, null=True)
-    goods_price = models.DecimalField(verbose_name='商品现价', max_digits=10, decimal_places=2, 
+    goods_price = models.DecimalField(verbose_name='商品现价', max_digits=10, decimal_places=2,
                                       default=0, blank=True, null=True)
     amount = models.PositiveIntegerField(verbose_name='商品数量')
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='单价')
