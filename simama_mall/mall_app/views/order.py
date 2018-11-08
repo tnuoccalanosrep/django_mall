@@ -162,7 +162,7 @@ def detail(request, id, **kwargs):
     }
     """
     order = Order.objects.values('id', 'order_no', 'user_id', 'address_id', 'price',
-                                 'payable', 'paid', 'create_time', 'update_time')\
+                                 'payable', 'paid', 'carriage', 'create_time', 'update_time')\
                          .filter(pk=id)\
                          .first()
     if not order:
