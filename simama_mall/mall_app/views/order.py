@@ -161,10 +161,7 @@ def detail(request, id, **kwargs):
         }
     }
     """
-    order = Order.objects.values('id', 'order_no', 'user_id', 'address_id', 'price',
-                                 'payable', 'paid', 'carriage', 'create_time', 'update_time')\
-                         .filter(pk=id)\
-                         .first()
+    order = Order.objects.values().filter(pk=id).first()
     if not order:
         return JsonResponse(DictResult.ParamError.value)
     if order['user_id'] != kwargs['user_id']:
