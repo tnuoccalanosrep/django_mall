@@ -16,9 +16,23 @@ class GoodsManager(models.Manager):
         result = super().filter(enabled=True)\
                       .order_by('-create_time')\
                       .values('id', 'summary', 'name', 'img', 'origin_price', 'price')
-        if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id']:
+        if kwargs.__contains__('goods_type_id'):
             result = result.filter(goods_type_id=kwargs['goods_type_id'])
+        if kwargs.__contains__('keyword'):
+            keyword = kwargs['keyword']
+            result = result.filter(models.Q(name__contains=keyword) 
+                                  | models.Q(summary__contains=keyword) 
+                                  | models.Q(content__contains=keyword))
         return [d for d in result[offset : end]]
+    
+    def search_name_by_keyword(self, keyword):
+        result = super().filter(models.Q(name__contains=keyword) 
+                               | models.Q(summary__contains=keyword) 
+                               | models.Q(content__contains=keyword))\
+                               .order_by('-create_time')\
+                               .values('id', 'name', 'summary')
+        return [d for d in result]
+
 
 class Goods(models.Model):
     goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型',

@@ -6,6 +6,8 @@ from mall_app.models.goods_type import GoodsType
 from mall_app.utils.decorators import json_page_params
 from mall_app.utils.enums import DictResult
 
+import json
+
 @require_POST
 @csrf_exempt
 @json_page_params
@@ -45,3 +47,18 @@ def goods_type(request):
         result = DictResult.Success.value
         result['data'] = types
     return JsonResponse(result)
+
+@require_POST
+@csrf_exempt
+def search(request):
+    if not request.body:
+        return JsonResponse(DictResult.ParamError.value)
+    body = json.loads(request.body)
+    if not body.__contains__('keyword'):
+        return JsonResponse(DictResult.NoMore.value)
+    goods = Goods.objects.search_name_by_keyword(body['keyword'])
+    if goods:
+        DictResult.Success.value['data'] = goods
+        return JsonResponse(DictResult.Success.value)
+    return JsonResponse(DictResult.NoMore.value)
+    
