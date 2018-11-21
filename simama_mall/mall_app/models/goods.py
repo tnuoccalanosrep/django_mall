@@ -23,7 +23,7 @@ class GoodsManager(models.Manager):
             result = result.filter(models.Q(name__contains=keyword) 
                                   | models.Q(summary__contains=keyword) 
                                   | models.Q(content__contains=keyword))
-        if kwargs.__contains__('order_type'):
+        if kwargs.__contains__('order_type') and not kwargs['order_type']:
             result = result.order_by(kwargs['order_type'])
         return [d for d in result[offset : end]]
     
