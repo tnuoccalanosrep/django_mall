@@ -26,7 +26,20 @@ class GoodsManager(models.Manager):
         if kwargs.__contains__('order_type') and kwargs['order_type']:
             result = result.order_by(kwargs['order_type'])
         return [d for d in result[offset : end]]
-    
+
+    def find_total(self, **kwargs):
+        result = super().filter(enabled=True)
+        if kwargs.__contains__('goods_type_id') and kwargs['goods_type_id']:
+            result = result.filter(goods_type_id=kwargs['goods_type_id'])
+        if kwargs.__contains__('keyword') and kwargs['keyword']:
+            keyword = kwargs['keyword']
+            result = result.filter(models.Q(name__contains=keyword) 
+                                  | models.Q(summary__contains=keyword) 
+                                  | models.Q(content__contains=keyword))
+        if kwargs.__contains__('order_type') and kwargs['order_type']:
+            result = result.order_by(kwargs['order_type'])
+        return result.count()
+
     def search_name_by_keyword(self, keyword):
         result = super().filter(models.Q(name__contains=keyword) 
                                | models.Q(summary__contains=keyword) 
@@ -34,7 +47,6 @@ class GoodsManager(models.Manager):
                                .order_by('-create_time')\
                                .values('id', 'name', 'summary')
         return [d for d in result]
-
 
 class Goods(models.Model):
     goods_type = models.ForeignKey(GoodsType, verbose_name='商品类型',

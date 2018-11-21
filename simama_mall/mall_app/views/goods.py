@@ -12,7 +12,7 @@ import json
 @csrf_exempt
 @json_page_params
 def list(request, page_num, page_size, **kwargs):
-    total = Goods.objects.count()
+    total = Goods.objects.find_total(**kwargs);
     result = DictResult.NoMore.value
     if total > 0:
         goods = Goods.objects.find_paged(page_num, page_size, **kwargs)
