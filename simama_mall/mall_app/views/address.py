@@ -30,7 +30,7 @@ def save(request, **kwargs):
         del params['region']
     address = Address(**params)
     address.user = user
-    if params['id']:
+    if params.__contains__('id'):
         t = Address.objects.filter(pk=params['id']).firts()
         if not t:
             return JsonResponse(DictResult.ParamError.value)
