@@ -81,7 +81,7 @@ DATABASES = {
         'NAME': 'mall',
         'USER': 'mall_user',
         'PASSWORD': 'simamastq@123456',
-        'HOST': '192.168.2.88',
+        'HOST': '111.230.71.170',
         'PORT': '3306',
         'CONN_MAX_AGE': 200
     }
