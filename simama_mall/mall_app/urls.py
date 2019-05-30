@@ -8,6 +8,7 @@ urlpatterns = [
     path('goods/<int:id>', views.goods.detail),
     path('goods/type', views.goods.goods_type),
     path('goods/search', views.goods.search),
+    path('goods/consume', views.goods.consume),
     ## 用户相关
     path('user/login/<str:code>', views.user.login),
     path('user/sync', views.user.sync),

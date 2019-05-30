@@ -7,6 +7,15 @@ from mall_app.utils.decorators import json_page_params
 from mall_app.utils.enums import DictResult
 
 import json
+import redis
+import threading
+
+try:
+    redis_client = redis.StrictRedis(host="111.230.71.170", port="6379", password="damn123!@#")
+except Exception as e:
+    print(e)
+_lock = threading.Lock()
+
 
 @require_POST
 @csrf_exempt
@@ -61,4 +70,21 @@ def search(request):
         DictResult.Success.value['data'] = goods
         return JsonResponse(DictResult.Success.value)
     return JsonResponse(DictResult.NoMore.value)
-    
+
+@require_GET
+@csrf_exempt
+def consume(request):
+    return JsonResponse(DictResult.Success.value)
+
+
+def consume_goods():
+    pipe = redis_client.pipeline()
+    with _lock:
+        pipe.get('goods_num')
+        val = int(pipe.execute()[0])
+        if val > 0:
+            val -= 1
+        else:
+            return JsonResponse(DictResult.Error.value)
+        pipe.set('goods_num', val).execute()
+    return JsonResponse(DictResult.Success.value)
