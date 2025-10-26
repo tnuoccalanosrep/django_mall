@@ -76,7 +76,6 @@ def search(request):
 def consume(request):
     return JsonResponse(DictResult.Success.value)
 
-
 def consume_goods():
     pipe = redis_client.pipeline()
     with _lock:
